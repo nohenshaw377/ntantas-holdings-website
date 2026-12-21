@@ -28,10 +28,10 @@ if(f){const out=$('#out'),st=$('#status'),btn=$('button[type=submit]',f);
   const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nOrganisation: ${d.get('org')||'-'}\nAbout: ${d.get('topic')}\n\n${d.get('message')}`;
   out.hidden=false;$('pre',out).textContent=`To: enquiries@ntantasholdings.com\nSubject: ${subject}\n\n${body}`;
   $('#mailto').href=`mailto:enquiries@ntantasholdings.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;out.scrollIntoView({block:'nearest'})};
- f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);if(d.get('_honey'))return;
-  d.set('_subject',`${d.get('topic')} enquiry from ${d.get('name')} (website)`);d.set('_replyto',d.get('email'));
+ f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);if(d.get('botcheck'))return;
+  d.set('subject',`${d.get('topic')} enquiry from ${d.get('name')} (website)`);
   btn.disabled=true;st.textContent='Sending...';out.hidden=true;
-  try{const r=await fetch('https://formsubmit.co/ajax/enquiries@ntantasholdings.com',{method:'POST',headers:{Accept:'application/json'},body:d});const j=await r.json().catch(()=>({}));
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d});const j=await r.json().catch(()=>({}));
    if(r.ok&&(j.success===true||j.success==='true')){f.reset();st.textContent='Thank you. Your enquiry has been sent. We will reply to the email address you gave.'}
    else throw new Error(j.message||'failed')}
   catch(err){st.textContent='Sorry, that did not send. You can email us directly instead.';fallback(d)}
