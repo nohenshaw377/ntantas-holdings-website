@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Front Hotel Project · Concept Flipbook</title>
+<meta name="description" content="Annual-report style concept flipbook for Water Front Hotel Project, a 12-storey 180-key waterfront hotel by Ntantas Property and Asset Management under the Ntantas-HCO project: overview, story, site, architecture, structure, white interior concept, departments and areas, guest floors and ballroom, development next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#185161;--teal:#185161;--chart:#C6BA02;--amber:#FCA308;--sun:#FFC70A;--cream:#FDE8AC;--sky:#8BA6BB;--stage:#EEEEEB;--page:#FFFFFF;--ink:#26291A;--muted:#5C6150;--line:rgba(38,41,26,.16)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--stage);color:var(--ink);font-family:Manrope,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;min-height:100vh}
+.top{width:min(1120px,96vw);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font:800 20px Manrope,system-ui,sans-serif;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.top small{display:block;font:700 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl button{font:800 14px Manrope,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl span{font-size:13px;font-weight:700;color:var(--muted);min-width:120px;text-align:center}
+.book{position:relative;width:min(1120px,96vw);aspect-ratio:1.45;perspective:2600px}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 30px 60px -30px rgba(38,41,26,.55);border-radius:6px;overflow:hidden;background:var(--page)}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:38px;margin-left:-19px;background:linear-gradient(90deg,rgba(38,41,26,0),rgba(38,41,26,.16),rgba(38,41,26,0));pointer-events:none}
+#L,#R{position:relative;height:100%;overflow:hidden}.spread.single{background:transparent;box-shadow:none;overflow:visible}.spread.single::after{display:none}.spread.single #L{visibility:hidden}.spread.single #R{box-shadow:0 30px 60px -30px rgba(38,41,26,.55);border-radius:6px}
+.flip{position:absolute;top:0;bottom:0;width:50%;display:none;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.55,.05,.25,1);z-index:3}
+.flip.turn{transform:rotateY(-180deg)}
+.flip.turn-back{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--page)}
+.flip .b{transform:rotateY(180deg)}
+.pg{position:relative;height:100%;padding:clamp(18px,2.8vw,34px);overflow:hidden;display:flex;flex-direction:column;gap:12px;background-color:var(--page);background-image:radial-gradient(rgba(110,117,14,.10) 1.1px,transparent 1.5px);background-size:16px 16px}
+.pg.blank{background-image:none}
+.pg.cover{background-color:#185161;color:#FFFFFF;background-image:radial-gradient(rgba(255,255,255,.12) 1.1px,transparent 1.5px);background-size:18px 18px}.pg.cover p{color:#E3ECEF}.pg.cover .eyebrow{color:#E3ECEF}.pg.cover .folio{color:#E3ECEF;border-top-color:rgba(255,255,255,.3)}.pg.cover .badge{background:#FCA308;color:#26291A}
+.rh{display:flex;justify-content:space-between;align-items:center;font:700 9.5px Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid var(--teal);padding-bottom:6px}
+.rh b{color:var(--olive);font-size:13px;letter-spacing:.02em;font-weight:800}
+.rh .p1{color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.02em}
+.folio{margin-top:auto;font:600 8px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+h2{font:800 clamp(17px,1.9vw,24px)/1.2 Manrope,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;margin:0;padding-bottom:7px;border-bottom:2px solid var(--olive)}
+h3{font:700 12.5px/1.3 Manrope,system-ui,sans-serif;margin:0;color:var(--ink);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0;font-size:clamp(11px,1.05vw,13px);line-height:1.55;color:#3d4130}
+ul{margin:0;padding-left:0;list-style:none;font-size:11.5px;line-height:1.55;color:#3d4130}li{margin-bottom:5px;padding-left:20px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><circle cx='6' cy='6' r='6' fill='%23FCA308'/><path d='M3.2 6.2l1.8 1.8 3.8-3.8' stroke='%23185161' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>") no-repeat 0 2px/12px 12px}
+svg.fig{width:auto;height:auto;max-width:100%;max-height:185px;display:block;margin:0 auto}svg.site{width:100%;max-height:250px}svg.site text{font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi div{border-top:3px solid var(--amber);padding-top:6px;background:rgba(255,255,255,.5)}
+.kpi b{display:block;font:800 18px Manrope,system-ui,sans-serif;color:var(--ink)}
+.kpi span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sw div{height:72px;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;font:800 11px Manrope,sans-serif;color:#fff;letter-spacing:.06em;box-shadow:0 6px 14px -8px rgba(38,41,26,.45)}
+.sw div.light{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;background:var(--olive);color:#fff}
+td.n{text-align:right;font-weight:700}
+tr.tot td{background:var(--cream);font-weight:800}
+.note{font:italic 500 8.5px/1.4 Manrope,system-ui,sans-serif;color:#7A7F6A;margin:0}
+.quote{border-left:4px solid var(--amber);padding:4px 0 4px 12px;font:700 14px/1.35 Manrope,sans-serif;color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
+.band{background:#4B5A5E;color:#F3F1EA;padding:10px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px}
+.band b{display:block;font:800 16px Manrope,sans-serif;color:var(--amber)}
+.toc{display:grid;gap:4px;font-size:12px}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0}
+.tier{border:1px solid var(--line);padding:8px;background:rgba(255,255,255,.55)}
+.tier.hot{background:var(--olive);color:#fff;border-color:var(--olive)}
+.tier.hot p,.tier.hot li{color:#F0F2DE}
+.badge{display:inline-block;background:var(--teal);color:#fff;font:800 10px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px}
+@media (max-width:760px){
+  .book{aspect-ratio:.72}
+  .spread{grid-template-columns:1fr}
+  .spread::after,#L{display:none}
+  .cols{grid-template-columns:1fr}
+  .kpi{grid-template-columns:1fr 1fr}
+  .sw{grid-template-columns:repeat(3,1fr)}
+  .flip{display:none!important}
+  .ctl span{min-width:90px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<div class="top">
+  <div><small>Annual report · Concept edition 2026 · Ntantas-HCO project</small><h1>Water Front Hotel <span style="color:var(--amber)">Project</span></h1></div>
+  <div class="ctl">
+    <button id="prev" aria-label="Previous pages">‹ Back</button>
+    <span id="count">Cover</span>
+    <button id="next" aria-label="Next pages">Next ›</button>
+  </div>
+</div>
+<div class="book" id="book" tabindex="0" aria-label="Annual report style concept book, use arrow keys to turn pages">
+  <div class="spread"><div id="L"></div><div id="R"></div></div>
+  <div class="flip" id="flip"><div class="f"></div><div class="b"></div></div>
+</div>
+<p class="note" style="text-align:center;max-width:90ch">Concept stage only. Figures are indicative and must be verified by the design team. Use the arrow keys, the buttons or swipe on a phone to turn pages.</p>
+
+<script>
+const MARK = `<svg viewBox="0 0 120 120" aria-hidden="true" style="width:100%;height:auto;display:block"><path d="M20 104V56a40 40 0 0 1 80 0v48z" fill="#FBFAF6" stroke="#6E750E" stroke-width="5"/><circle cx="60" cy="62" r="20" fill="#FCA308"/><path d="M20 88q10-7 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#8BA6BB" stroke-width="5"/><path d="M20 102q10-7 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#6E750E" stroke-width="3"/></svg>`;
+const SUN = `<svg viewBox="0 0 120 120" class="fig" aria-hidden="true">${Array.from({length:16},(_,i)=>`<ellipse cx="60" cy="22" rx="7" ry="17" transform="rotate(${i*22.5} 60 60)" fill="${i%2?'#FCA308':'#FFC70A'}"/>`).join('')}<circle cx="60" cy="60" r="22" fill="#5C3B12"/><circle cx="60" cy="60" r="12" fill="#7A4E1B"/></svg>`;
+const secIcon = (n) => { const P = {2:'<rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><rect x="27" y="27" width="13" height="13"/>', 3:'<circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/>', 4:'<path d="M24 44s-12-12-12-22a12 12 0 0 1 24 0c0 10-12 22-12 22z"/><circle cx="24" cy="22" r="4"/>', 5:'<rect x="14" y="6" width="20" height="36"/><path d="M19 13h3M26 13h3M19 20h3M26 20h3M19 27h3M26 27h3M21 36h6v6h-6z"/>', 6:'<path d="M8 42h32M8 6h32M12 6v36M24 6v36M36 6v36M8 18h32M8 30h32"/>', 7:'<path d="M12 22v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8"/><path d="M8 24a4 4 0 0 1 8 0v6h16v-6a4 4 0 0 1 8 0v12H8z"/><path d="M12 36v4M36 36v4"/>', 8:'<circle cx="12" cy="14" r="2.5"/><circle cx="12" cy="24" r="2.5"/><circle cx="12" cy="34" r="2.5"/><path d="M20 14h18M20 24h18M20 34h18"/>', 9:'<path d="M6 36V14M6 28h36v8M42 28v-6a6 6 0 0 0-6-6H22v12"/><circle cx="14" cy="22" r="3.5"/>' }; if(!P[n]) return ''; return `<div style="display:flex;align-items:center"><div style="width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;flex:0 0 auto"><svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg></div><div style="flex:1;height:2px;margin-left:12px;background:linear-gradient(90deg,var(--amber),rgba(24,81,97,0))"></div></div>`; };
+const hdr = (n) => `<div class="rh"><span><b>Project</b> · Water Front Hotel</span><span>Ntantas Property and Asset Management</span></div>`;
+const pg = (n, inner, cls='') => `<div class="pg ${cls}">${cls==='cover'?'':hdr(n)}${cls==='cover'?'':secIcon(n)}${inner}<div class="folio"><span>Water Front Hotel Project · Annual report 2026</span><span>${n}</span></div></div>`;
+
+const SITE = `<svg viewBox="0 0 600 300" class="fig site" role="img" aria-label="Schematic site plan">
+<rect x="30" y="20" width="540" height="230" fill="#F3F1EA" stroke="#26291A" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="30" y="215" width="540" height="35" fill="#8BA6BB"/>
+<text x="300" y="237" text-anchor="middle" font-size="12" fill="#26291A" font-family="Manrope">Water edge · quay</text>
+<rect x="150" y="70" width="300" height="115" fill="#E6E0CF" stroke="#26291A" stroke-width="2"/>
+<rect x="250" y="40" width="120" height="26" fill="#DCE6EC" stroke="#26291A" stroke-width="1.5"/>
+<rect x="300" y="108" width="72" height="26" fill="#8BA6BB" stroke="#26291A"/>
+<rect x="50" y="120" width="70" height="60" fill="#FFFFFF" stroke="#26291A"/><text x="85" y="155" text-anchor="middle" font-size="10" font-family="Manrope">Parking ramp</text>
+<path d="M480 50 L480 24 M472 34 L480 24 L488 34" stroke="#26291A" stroke-width="2" fill="none"/><text x="480" y="18" text-anchor="middle" font-size="11" font-family="Manrope">N</text>
+<text x="300" y="140" text-anchor="middle" font-size="12" font-family="Manrope" font-weight="800" fill="#26291A">HOTEL PODIUM 58 × 40 M</text>
+<text x="300" y="158" text-anchor="middle" font-size="10" font-family="Manrope" fill="#26291A">Guest tower above · pool on roof</text>
+<text x="300" y="34" text-anchor="middle" font-size="10" font-family="Manrope" fill="#5C6150">SITE BOUNDARY · 3,200 M² · SCHEMATIC, NOT TO SCALE</text>
+</svg>`;
+
+const ELEV = `<svg viewBox="0 0 600 360" class="fig" role="img" aria-label="Schematic elevation">
+<line x1="40" y1="334" x2="560" y2="334" stroke="#26291A" stroke-width="2"/>
+<rect x="110" y="270" width="380" height="64" fill="#E6E0CF" stroke="#26291A" stroke-width="1.5"/>
+<rect x="110" y="262" width="380" height="10" fill="#FCA308"/>
+<rect x="140" y="36" width="320" height="226" fill="#DCE6EC" stroke="#26291A" stroke-width="2"/>
+${Array.from({length:9},(_,i)=>`<line x1="140" y1="${36+i*25}" x2="460" y2="${36+i*25}" stroke="#8BA6BB" stroke-width="1"/>`).join('')}
+<rect x="170" y="20" width="260" height="16" fill="#8BA6BB" stroke="#26291A"/>
+<text x="480" y="36" font-size="10" font-family="Manrope" fill="#26291A">+46.6 ROOF</text>
+<text x="480" y="270" font-size="10" font-family="Manrope" fill="#26291A">+6.0 LEVEL 2</text>
+<text x="480" y="334" font-size="10" font-family="Manrope" fill="#26291A">±0.0 GROUND</text>
+<text x="300" y="304" text-anchor="middle" font-size="11" font-family="Manrope" font-weight="800" fill="#26291A">STONE PODIUM · AMBER BALLROOM BAND</text>
+<text x="300" y="150" text-anchor="middle" font-size="11" font-family="Manrope" fill="#26291A">9 GLASS GUEST FLOORS</text>
+</svg>`;
+
+const GRIDSVG = (() => {
+  const xs=[70,130,190,250,310,370,430,490], zs=[120,170,230,280];
+  let s = `<svg viewBox="0 0 600 300" class="fig" role="img" aria-label="Structural grid">`;
+  s += `<rect x="50" y="90" width="500" height="190" fill="#F3F1EA" stroke="#26291A" stroke-dasharray="6 4"/>`;
+  xs.forEach((x,i)=>{ s+=`<line x1="${x}" y1="80" x2="${x}" y2="290" stroke="#8BA6BB" stroke-dasharray="4 4"/><text x="${x}" y="72" text-anchor="middle" font-size="10" font-family="Manrope">${i+1}</text>`; });
+  zs.forEach((z,i)=>{ s+=`<line x1="40" y1="${z}" x2="560" y2="${z}" stroke="#8BA6BB" stroke-dasharray="4 4"/><text x="30" y="${z+4}" font-size="10" font-family="Manrope">${'ABCD'[i]}</text>`; });
+  xs.forEach(x=>zs.forEach(z=>{ s+=`<rect x="${x-5}" y="${z-5}" width="10" height="10" fill="#26291A"/>`; }));
+  s += `<rect x="115" y="160" width="40" height="80" fill="#CFCBBF" stroke="#26291A"/><text x="135" y="206" text-anchor="middle" font-size="9" font-family="Manrope">CORE</text>`;
+  s += `<rect x="50" y="140" width="500" height="18" fill="#FCA308" opacity=".5"/><text x="300" y="296" text-anchor="middle" font-size="10" font-family="Manrope" fill="#5C6150">TRANSFER TRUSSES AT LEVEL 2 · 8.4 M BAY GRID · INDICATIVE</text>`;
+  return s + `</svg>`;
+})();
+
+const INTERIOR = `<svg viewBox="0 0 600 330" class="fig" role="img" aria-label="White interior concept sketch">
+<rect width="600" height="330" fill="#FFFFFF"/>
+<polygon points="0,250 600,250 600,330 0,330" fill="#F1EBDD"/>
+<rect x="0" y="0" width="600" height="250" fill="#FBFAF6"/>
+<rect x="60" y="50" width="180" height="130" fill="#DCE6EC" stroke="#26291A" stroke-width="1.5"/>
+<line x1="150" y1="50" x2="150" y2="180" stroke="#26291A"/><line x1="60" y1="115" x2="240" y2="115" stroke="#26291A"/>
+<rect x="320" y="130" width="220" height="80" rx="10" fill="#FFFFFF" stroke="#26291A" stroke-width="1.5"/>
+<rect x="320" y="104" width="220" height="36" rx="12" fill="#F7F4EC" stroke="#26291A" stroke-width="1.5"/>
+<rect x="300" y="165" width="20" height="50" fill="#E7D3A8"/><rect x="540" y="165" width="20" height="50" fill="#E7D3A8"/>
+<ellipse cx="300" cy="300" rx="170" ry="26" fill="#E7D3A8" opacity=".7"/>
+<line x1="500" y1="14" x2="500" y2="80" stroke="#26291A"/><circle cx="500" cy="90" r="12" fill="#FCA308"/><circle cx="500" cy="90" r="26" fill="#FCA308" opacity=".15"/>
+<rect x="40" y="210" width="50" height="50" rx="6" fill="#FFFFFF" stroke="#26291A"/><circle cx="65" cy="200" r="12" fill="#8BA6BB" opacity=".6"/>
+</svg>`;
+
+const GUEST = (() => {
+  let s = `<svg viewBox="0 0 600 220" class="fig" role="img" aria-label="Typical guest floor plan">`;
+  s += `<rect x="20" y="24" width="560" height="172" fill="#FFFFFF" stroke="#26291A" stroke-width="2"/>`;
+  s += `<rect x="20" y="100" width="560" height="22" fill="#F1EBDD" stroke="#26291A" stroke-width=".6"/>`;
+  s += `<text x="300" y="115" text-anchor="middle" font-size="9" font-family="Manrope" fill="#26291A">CORRIDOR 2.2 M</text>`;
+  for (let i=0;i<10;i++){ const x=20+i*56; s+=`<rect x="${x}" y="24" width="56" height="76" fill="#FFFFFF" stroke="#26291A" stroke-width=".8"/><rect x="${x+14}" y="34" width="26" height="12" fill="#8BA6BB" opacity=".5"/>`; s+=`<rect x="${x}" y="122" width="56" height="74" fill="#FFFFFF" stroke="#26291A" stroke-width=".8"/><rect x="${x+14}" y="150" width="26" height="12" fill="#8BA6BB" opacity=".5"/>`; }
+  s += `<rect x="20" y="24" width="60" height="172" fill="#CFCBBF" stroke="#26291A"/><text x="50" y="112" text-anchor="middle" font-size="9" font-family="Manrope" fill="#26291A">CORE</text></svg>`;
+  return s;
+})();
+
+const BALL = (() => {
+  let s = `<svg viewBox="0 0 600 240" class="fig" role="img" aria-label="Ballroom layout">`;
+  s += `<rect x="20" y="20" width="560" height="200" fill="#FBFAF6" stroke="#26291A" stroke-width="2"/>`;
+  s += `<rect x="150" y="40" width="400" height="160" fill="#FDE8AC" opacity=".55" stroke="#26291A"/>`;
+  s += `<rect x="20" y="20" width="120" height="200" fill="#F1EBDD" stroke="#26291A"/><text x="80" y="124" text-anchor="middle" font-size="10" font-family="Manrope" fill="#26291A">PRE-FUNCTION</text>`;
+  for (let r=0;r<3;r++) for (let c=0;c<5;c++){ const cx=200+c*80, cy=75+r*55; s+=`<circle cx="${cx}" cy="${cy}" r="16" fill="#FFFFFF" stroke="#26291A"/><circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="#8BA6BB" stroke-width=".8" stroke-dasharray="3 3"/>`; }
+  s += `<rect x="470" y="50" width="60" height="24" fill="#8BA6BB" stroke="#26291A"/><text x="500" y="66" text-anchor="middle" font-size="9" font-family="Manrope" fill="#26291A">STAGE</text>`;
+  s += `<text x="350" y="232" text-anchor="middle" font-size="10" font-family="Manrope" fill="#26291A">BALLROOM ≈480 M² · 30 × 16 M · COLUMN-FREE · 4.6 M CLEAR</text></svg>`;
+  return s;
+})();
+
+const DEPT = `<table><thead><tr><th>Department</th><th>Level</th><th>What it includes</th></tr></thead><tbody>
+<tr><td>Arrival and lobby</td><td>Ground</td><td>Double-height lobby, reception, lounge seating</td></tr>
+<tr><td>Restaurant and bar</td><td>Ground</td><td>All-day dining and bar, about 110 m² of dining in the concept</td></tr>
+<tr><td>Retail</td><td>Ground</td><td>Separate frontage at the west end</td></tr>
+<tr><td>Ballroom and events</td><td>Level 2</td><td>Column-free ballroom ≈480 m², pre-function, three meeting rooms</td></tr>
+<tr><td>Kitchen and catering</td><td>Level 2</td><td>Shared kitchen for restaurant and events</td></tr>
+<tr><td>Guest rooms</td><td>Levels 3–11</td><td>180 keys across nine floors, 20 per floor</td></tr>
+<tr><td>Skybar and wellness</td><td>Level 12</td><td>Enclosed Skybar and wellness space</td></tr>
+<tr><td>Roof pool</td><td>Level 12</td><td>Open-terrace pool ≈112 m² (20 × 5.6 m)</td></tr>
+<tr><td>Parking</td><td>Basement</td><td>About 50 cars with accessible bays</td></tr>
+<tr><td>Back-of-house and loading</td><td>Ground and basement</td><td>Loading dock, stores, staff areas</td></tr>
+<tr><td>Plant and water</td><td>Basement and roof</td><td>Water storage about 180 m³ in the concept</td></tr>
+</tbody></table>`;
+
+const pages = [
+  // 1 Cover
+  pg(1, `<div class="eyebrow">Annual report · Concept edition 2026</div>
+    <div style="width:min(190px,50%);margin:6px 0">${MARK}</div>
+    <h1 style="margin:0;font:800 clamp(28px,3.2vw,40px)/1.05 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em"><span id="t1" style="display:inline-block;white-space:nowrap">Water Front Hotel</span></h1>
+    <h1 style="margin:0;font:900 clamp(48px,5.6vw,70px)/1 Manrope,sans-serif;text-transform:uppercase;color:#FCA308;letter-spacing:-.01em"><span id="t2" style="display:inline-block;white-space:nowrap">Project</span></h1>
+    <p style="font-weight:700">12 storeys · 180 keys · 3,200 m² waterfront site</p>
+    <div class="band" style="grid-template-columns:repeat(3,1fr)"><div><b>180</b>keys</div><div><b>12</b>storeys</div><div><b>≈480 m²</b>ballroom</div></div>
+    <div><span class="badge">Concept stage · December 2026</span></div>
+    <p class="note">Ntantas-HCO project · Ntantas Property and Asset Management</p>`, 'cover'),
+  // 2 Overview
+  pg(2, `<div class="eyebrow">Overview and contents</div><h2>Project at a glance</h2>
+    <div class="kpi"><div><b>180</b><span>keys</span></div><div><b>9</b><span>guest floors</span></div><div><b>≈112 m²</b><span>roof pool</span></div><div><b>40</b><span>outstanding items</span></div></div>
+    <div class="cols"><div>
+      <h3>Contents</h3>
+      <div class="toc"><div><span>Our story</span><span>3</span></div><div><span>Site and masterplan</span><span>4</span></div><div><span>Architecture</span><span>5</span></div><div><span>Structure and escape</span><span>6</span></div><div><span>White interior concept</span><span>7</span></div><div><span>Departments and areas</span><span>8</span></div><div><span>Guest floors and ballroom</span><span>9</span></div><div><span>Development and next steps</span><span>10</span></div></div>
+    </div><div>
+      <div style="width:70%;margin:0 auto">${SUN}</div>
+      <p style="margin-top:6px">A 12-storey hotel with a glass guest tower on a stone podium, a column-free ballroom, a rooftop Skybar and pool, and two basement levels on a 3,200 m² waterfront site.</p>
+    </div></div>
+    <p class="quote">A hotel that turns to the light,<br>built on a simple and buildable frame.</p><p>The concept sets out the massing, areas, structure and escape strategy so that a licensed design team and developers can test feasibility early, before design work starts.</p>`),
+  // 3 Story
+  pg(3, `<div class="eyebrow">01 · Our story</div><h2>Colour and concept</h2>
+    <p>The concept takes its colour from the sunflower: amber and chartreuse set against olive and a soft sky blue. The guest tower opens its glass floors to the morning, the ballroom glows at night, and the podium keeps a calm stone base on the water's edge.</p>
+    <div class="sw">${[['#6E750E','Olive · structure and accents'],['#C6BA02','Chartreuse · secondary accents'],['#FCA308','Amber · focal points'],['#FFC70A','Sun · highlights'],['#FDE8AC','Cream · soft surfaces'],['#8BA6BB','Sky · glass and water']].map(([c,t],i)=>`<div class="${i===4?'light':''}" style="background:${c}">${c}<span style="font-weight:600;text-transform:none;font-size:8.5px;letter-spacing:0">${t}</span></div>`).join('')}</div>
+    <div class="cols"><ul><li>Colour used across the building, the website and the drawings</li><li>Amber reserved for the ballroom and key points</li></ul>
+    <ul><li>Off-white base keeps drawings and text easy to read</li><li>Sky blue marks glass floors and the water edge</li></ul></div>
+    <p class="quote">Warm where guests gather, calm where they rest.</p>`),
+  // 4 Site
+  pg(4, `<div class="eyebrow">02 · Site and masterplan</div><h2>A waterfront site with clear access</h2>
+    ${SITE}
+    <div class="cols"><ul><li>Site of 3,200 m² beside the water</li><li>Podium 58 × 40 m, with the tower set back from the edge</li></ul>
+    <ul><li>Parking ramp and loading on the quieter side</li><li>Arrival from the street, pool on the roof</li></ul></div>
+    <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:12px"><div style="background:#FFFFFF;border-top:3px solid #185161;padding:10px"><h3>Site</h3><p>A 3,200 m² waterfront plot with the quay on the south edge.</p></div><div style="background:#FFFFFF;border-top:3px solid #FCA308;padding:10px"><h3>Access</h3><p>Arrival from the street, with the parking ramp and loading on the quieter side.</p></div><div style="background:#FFFFFF;border-top:3px solid #8BA6BB;padding:10px"><h3>Water edge</h3><p>The podium is set back from the quay, and the roof pool and Skybar take the views.</p></div></div><table><thead><tr><th>Site item</th><th>Concept position</th></tr></thead><tbody><tr><td>Podium footprint</td><td>58 × 40 m</td></tr><tr><td>Guest tower footprint</td><td>50.4 × 18.2 m</td></tr><tr><td>Basement</td><td>58 × 40 m, two levels</td></tr><tr><td>Parking</td><td>About 50 cars</td></tr></tbody></table><p class="note">Schematic only, not to scale. Survey and planning constraints are not yet confirmed.</p>`),
+  // 5 Architecture
+  pg(5, `<div class="eyebrow">03 · Architecture</div><h2>Glass tower on a stone podium</h2>
+    ${ELEV}
+    <table><thead><tr><th>Level</th><th>Use</th><th>Floor area (m²)</th></tr></thead><tbody>
+      <tr><td>Basement B1–B2</td><td>Parking, back-of-house, plant, water</td><td class="n">4,640</td></tr>
+      <tr><td>Ground</td><td>Lobby, restaurant, bar, retail</td><td class="n">2,320</td></tr>
+      <tr><td>Level 2</td><td>Ballroom, meetings, kitchen</td><td class="n">2,320</td></tr>
+      <tr><td>Levels 3–11</td><td>Guest floors, 20 keys each</td><td class="n">8,256</td></tr>
+      <tr><td>Level 12</td><td>Skybar, wellness, roof pool, plant</td><td class="n">917</td></tr>
+      <tr class="tot"><td colspan="2">Above ground</td><td class="n">13,813</td></tr>
+    </tbody></table>
+    <p class="note">Indicative gross areas from the concept model. A quantity surveyor must reconcile them.</p>`),
+  // 6 Structure
+  pg(6, `<div class="eyebrow">04 · Structure and escape</div><h2 style="white-space:nowrap;font-size:clamp(14px,1.7vw,22px)">A simple, buildable frame</h2>
+    ${GRIDSVG}
+    <div class="cols"><ul><li>Reinforced concrete core, about 8.4 × 18.2 m, full height</li><li>Columns on an 8.4 m bay grid</li><li>Transfer trusses at level 2 carry the tower over the ballroom</li></ul>
+    <ul><li>Piled raft foundation assumed; ground investigation not yet done</li><li>Protected core stair and remote external stair S2, about 49 m between centres</li></ul></div>
+    <p class="note">Concept only. The structural engineer must confirm the grid, trusses and foundations.</p>`),
+  // 7 Interior
+  pg(7, `<div class="eyebrow">05 · White interior concept</div><h2>Calm white spaces, warm accents</h2>
+    ${INTERIOR}
+    <div class="sw">${[['#FFFFFF','White · walls'],['#F7F4EC','Warm white · ceilings'],['#E7D3A8','Sand · soft accents'],['#D4B47A','Oak · joinery'],['#DCE6EC','Sky · glass and art'],['#26291A','Ink · fine detail']].map(([c,t],i)=>`<div class="${i<2||i===4?'light':''}" style="background:${c};border:1px solid var(--line)">${c}<span style="font-weight:600;text-transform:none;font-size:8.5px;letter-spacing:0">${t}</span></div>`).join('')}</div>
+    <div class="cols"><ul><li>Warm white walls and ceilings with sand and oak accents</li><li>Soft pendant light; amber used only at focal points</li></ul>
+    <ul><li>Natural materials: oak, linen, stone, brushed metal</li><li>Open views with blinds and sheer curtains</li></ul></div>`),
+  // 8 Departments
+  pg(8, `<div class="eyebrow">06 · Departments and areas</div><h2>Where each department sits</h2>
+    ${DEPT}
+    <p class="note">Areas for the ballroom, roof pool and basement come from the concept model. Other department sizes are set by the operator's brief.</p>`),
+  // 9 Guest floors and ballroom
+  pg(9, `<div class="eyebrow">07 · Guest floors and ballroom</div><h2>Twenty rooms per floor</h2>
+    ${GUEST}
+    <div class="kpi"><div><b>4.2 × 8.0 m</b><span>room module</span></div><div><b>33.6 m²</b><span>per room</span></div><div><b>2.2 m</b><span>corridor</span></div><div><b>3.2 m</b><span>floor to floor</span></div></div>
+    <p>Rooms sit either side of one corridor, served by a single core that keeps plumbing and risers together.</p>
+    <h2 style="margin-top:4px">Ballroom and public floor</h2>
+    ${BALL}
+    <p class="note">Furniture layout is illustrative. Capacity depends on event style and fire strategy.</p>`),
+  // 10 Next steps (back cover)
+  pg(10, `<div class="eyebrow">08 · Development and next steps</div><h2>Developing the concept</h2>
+    <div class="cols"><div class="tier hot"><h3>Tier 2 · Under NDA</h3><p>Concept and feasibility pack: area schedule, 40-item register, code matrix by country.</p></div>
+    <div class="tier"><h3>Tier 1 · Open</h3><p>Public overview: key facts, 3D model, concept sketches and furnished plans.</p></div></div>
+    <ul><li>Surveys: site, ground, flood, environment and utilities</li><li>Design team: architect and engineers develop and certify the design</li><li>Approvals: planning, building control and any higher-risk gateways</li></ul>
+    <p><b>Enquiries:</b> enquiries@ntantasholdings.com</p>
+    <p class="note">Ntantas-HCO website link to be added. This book is not a design, a planning application, a construction document or an offer.</p>`)
+];
+
+function fitCover(){const a=document.getElementById('t1'),b=document.getElementById('t2');if(!a||!b)return;a.style.letterSpacing='';b.style.letterSpacing='';const wa=a.getBoundingClientRect().width,wb=b.getBoundingClientRect().width;if(!wa||!wb)return;if(wa>wb){b.style.letterSpacing=((wa-wb)/b.textContent.length)+'px';}else if(wb>wa){a.style.letterSpacing=((wb-wa)/a.textContent.length)+'px';}}
+addEventListener('resize',()=>fitCover());
+const BACK2 = `<div class="pg" style="background-color:#185161;color:#FFFFFF;background-image:radial-gradient(rgba(255,255,255,.12) 1.1px,transparent 1.5px);background-size:18px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:0;padding:clamp(22px,3.4vw,44px)"><div style="display:flex;justify-content:space-between;align-items:center"><div style="width:56px">${MARK}</div><span style="font:700 9.5px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E3ECEF">Ntantas-HCO project</span></div><div style="align-self:center"><div style="font:800 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FCA308">Water Front Hotel</div><div style="font:900 clamp(34px,4vw,52px)/1 Manrope,sans-serif;text-transform:uppercase;margin:6px 0 14px">Project</div><div style="width:64px;height:4px;background:#FCA308;margin-bottom:14px"></div><p style="color:#E3ECEF;max-width:34ch;font-size:12.5px;line-height:1.55">A 12-storey, 180-key waterfront hotel, presented for development partners by Ntantas Property and Asset Management.</p></div><div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#EEEEEB;color:#26291A;padding:14px;border-radius:4px;margin-bottom:16px"><div><div style="font:800 9.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#185161">Developer enquiries</div><div style="font-size:11.5px;margin-top:4px">enquiries@ntantasholdings.com</div></div><div><div style="font:800 9.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#185161">Website</div><div style="font-size:11.5px;margin-top:4px"><a href="https://www.ntantasholdings.com" style="color:#185161" target="_blank" rel="noopener">www.ntantasholdings.com</a></div></div></div><p style="font-size:9px;color:#E3ECEF;line-height:1.45;margin-bottom:10px">Concept only. Not a design, planning application, construction document or offer. Figures are indicative.</p><div class="folio" style="color:#E3ECEF;border-top-color:rgba(255,255,255,.3);margin-top:0"><span>Water Front Hotel Project · Annual report 2026</span><span>10</span></div></div></div>`;
+const SP = [['', pages[0]], [pages[1], pages[2]], [pages[3], pages[4]], [pages[5], pages[6]], [pages[7], pages[8]], [pages[9], BACK2]];
+const L = document.getElementById('L'), R = document.getElementById('R'), F = document.getElementById('flip');
+const FF = F.querySelector('.f'), FB = F.querySelector('.b');
+const labels = ['Cover','Pages 2–3','Pages 4–5','Pages 6–7','Pages 8–9','Back cover'];
+let s = 0, busy = false;
+const mobile = () => matchMedia('(max-width:760px)').matches;
+function paint(i){
+  L.innerHTML = SP[i][0]; R.innerHTML = SP[i][1]; fitCover(); document.querySelector('.spread').classList.toggle('single', i===0);
+  document.getElementById('count').textContent = labels[i];
+  document.getElementById('prev').disabled = i===0;
+  document.getElementById('next').disabled = i===SP.length-1;
+}
+function go(d){
+  const n = s + d;
+  if (busy || n < 0 || n >= SP.length) return;
+  if (mobile()){ s = n; paint(s); return; }
+  busy = true;
+  if (d > 0){
+    R.innerHTML = SP[n][1];
+    F.style.left = '50%'; F.style.transformOrigin = 'left center';
+    FF.innerHTML = SP[s][1]; FB.innerHTML = SP[n][0];
+    F.style.display = 'block'; F.offsetWidth; F.classList.add('turn');
+  } else {
+    L.innerHTML = SP[n][0];
+    F.style.left = '0'; F.style.transformOrigin = 'right center';
+    FF.innerHTML = SP[s][0]; FB.innerHTML = SP[n][1];
+    F.style.display = 'block'; F.offsetWidth; F.classList.add('turn-back');
+  }
+  setTimeout(() => {
+    s = n; paint(s);
+    F.style.display = 'none'; F.classList.remove('turn','turn-back');
+    busy = false;
+  }, 950);
+}
+document.getElementById('prev').addEventListener('click', () => go(-1));
+document.getElementById('next').addEventListener('click', () => go(1));
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+let tx = null;
+document.getElementById('book').addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+document.getElementById('book').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); tx = null; });
+paint(0);
+</script>
+</body>
+</html>

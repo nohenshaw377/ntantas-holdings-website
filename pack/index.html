@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Front Hotel Project · Developer showcase</title>
+<meta name="description" content="Developer showcase for a 12-storey, 180-key waterfront hotel on a 3,200 m² site: interactive 3D model, concept and design details, architect drawings, building breakdown, Developer Concept and Feasibility Pack, access tiers, area schedule and enquiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  /* Palette from the sunflower reference */
+  --olive:#6E750E; --chartreuse:#C6BA02; --amber:#FCA308; --sun:#FFC70A; --cream:#FDE8AC; --sky:#8BA6BB;
+  /* Neutrals: off-white base (about 90% white) and deep olive-charcoal ink */
+  --paper:#DAD6CA; --card:#EAE7DE; --ink:#26291A; --muted:#5C6150; --line:rgba(38,41,26,.14);
+  --radius:18px; --shadow:0 18px 40px -22px rgba(38,41,26,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--olive)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:12px;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 14px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--amber);border-radius:2px}
+.sub{color:var(--muted);max-width:70ch;margin:0 0 28px}
+section{padding:88px 0;position:relative}
+section + section{border-top:1px solid var(--line)}
+.alt{background:var(--card)}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(218,214,202,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px}
+.brand svg{width:46px;height:46px;flex:0 0 auto}.brand .bn{display:inline-block;width:292px;line-height:1.25}.brand .l1,.brand .l2{display:table;white-space:nowrap}.brand .l1{font:600 17px Fraunces,Georgia,serif;color:var(--ink)}.brand .l2{font:700 9px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--olive);margin-top:4px}
+nav.main{display:flex;gap:2px;flex-wrap:nowrap;white-space:nowrap}
+nav.main a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:8px 7px;border-radius:999px;white-space:nowrap}
+nav.main a:hover{background:rgba(110,117,14,.1)}
+.menu-btn{display:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--amber);color:var(--ink)}
+.btn.primary:hover{background:var(--sun)}
+.btn.dark{background:var(--olive);color:#fff}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+
+/* Hero */
+.hero{padding:76px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .lead{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:56ch;margin:20px 0 30px}
+h1 .h1-row{display:block}
+.sub-rows{display:grid;gap:10px;margin:20px 0 30px}
+.sub-rows .lead{margin:0}
+.hslides{display:grid}
+.hslide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease}
+.hslide.is-on{opacity:1;visibility:visible}
+.hdots{display:flex;gap:8px;margin-top:24px}
+.hdots button{width:34px;height:6px;border-radius:999px;border:0;background:rgba(38,41,26,.22);cursor:pointer;padding:0;transition:width .3s ease,background .3s ease}
+.hdots button[aria-selected='true']{background:var(--amber);width:52px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stage{position:relative;height:540px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,var(--cream) 0%,#F3E7C4 45%,var(--sky) 100%);box-shadow:var(--shadow)}
+.hero-stage canvas{display:block;width:100%;height:100%}
+.hero-stage .tag{position:absolute;left:16px;bottom:16px;background:rgba(245,243,236,.92);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;color:var(--ink);max-width:calc(100% - 32px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:var(--sun);opacity:.35}
+.stat:nth-child(2)::after{background:var(--chartreuse)}
+.stat:nth-child(3)::after{background:var(--sky)}
+.stat:nth-child(4)::after{background:var(--amber)}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:600;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* Cards and grids */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .25s ease}
+.card:hover{transform:translateY(-4px)}
+#design .card{background:#FFFFFF;border-top:5px solid var(--olive);box-shadow:0 16px 30px -18px rgba(38,41,26,.45)}
+.card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:var(--ink);margin-bottom:16px}
+.card p{color:var(--muted);font-size:15px;margin:0}
+.c-amber{background:var(--amber)} .c-sun{background:var(--sun)} .c-chart{background:var(--chartreuse)} .c-sky{background:var(--sky)} .c-cream{background:var(--cream)} .c-olive{background:var(--olive);color:#fff}
+
+/* 3D explorer */
+.explorer{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:stretch}
+.stage3d{position:relative;height:620px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#F3E7C4 0%,var(--cream) 55%,#DDE6EC 100%);box-shadow:var(--shadow)}
+.stage3d canvas{display:block;width:100%;height:100%}
+.toolbar{position:absolute;left:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap;z-index:2;max-width:calc(100% - 32px)}
+.chip{font:700 13px Manrope,system-ui,sans-serif;background:rgba(245,243,236,.95);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--olive);color:#fff;border-color:transparent}
+.slider{position:absolute;left:16px;bottom:16px;right:16px;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(245,243,236,.95);padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700}
+.slider input{flex:1;accent-color:var(--amber)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.info .label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--olive)}
+.info h3{font-size:24px;text-transform:uppercase}
+.info p{color:var(--muted);font-size:15px}
+.legend{display:grid;gap:18px;margin-top:auto;font-size:14px;line-height:1.5;padding-top:16px;border-top:1px solid var(--line)}
+.legend span{display:flex;align-items:flex-start;gap:14px;background:#FFFFFF;padding:12px 14px;border-radius:12px;box-shadow:0 10px 20px -14px rgba(38,41,26,.4)}
+.legend span b{display:block;margin-bottom:2px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* Drawings */
+.drawings{display:grid;grid-template-columns:280px 1fr;gap:22px}
+.sheet-list{display:flex;flex-direction:column;gap:8px}
+.sheet-list button{text-align:left;font:700 15px Manrope,system-ui,sans-serif;color:var(--ink);background:#FFFFFF;border:1px solid var(--line);border-left:5px solid var(--olive);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 12px 24px -16px rgba(38,41,26,.45);transition:background .2s,transform .2s}
+.sheet-list button:hover{transform:translateX(3px)}
+.sheet-list button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:transparent}
+.sheet-list button small{display:block;font-weight:500;opacity:.75;font-size:12px;margin-top:2px}
+.paper{background:#FBFAF6;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.paper svg{width:100%;height:auto;max-height:520px}
+.plan rect,.plan line{stroke:#2B2F1A;stroke-width:1.1;fill:none}
+.plan .marble{fill:#F3F1EA}
+.plan .oak{fill:#E7D3A8}
+.plan .carpet{fill:#DCD7C7}
+.plan .core{fill:#CFCBBF}
+.plan .water{fill:#8BA6BB}
+.plan .room{fill:#FFFFFF}
+.plan .ball{fill:#FCA308;fill-opacity:.9}
+.plan .ground{fill:#B9B398}
+.plan .podium{fill:#E6E0CF}
+.plan .tower{fill:#DCE6EC}
+.plan .dash{stroke-dasharray:5 4}
+.plan .bold{stroke-width:2.6}
+.plan .thin{stroke-width:.6}
+.labels text{font:600 11px Manrope,system-ui,sans-serif;fill:#26291A}
+.labels .title{font:600 17px Fraunces,Georgia,serif}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.legend-row span{display:flex;align-items:center;gap:6px}
+.legend-row i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.note-cap{font-size:14px;color:var(--muted);margin:0}
+
+/* Accordion details */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:12px;box-shadow:var(--shadow)}
+details.acc summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-family:Manrope,sans-serif;font-size:26px;font-weight:700;color:var(--olive);transition:transform .25s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc .body{padding:0 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;color:var(--muted);font-size:15px}
+details.acc .body ul{margin:0;padding-left:18px}
+details.acc .body li{margin-bottom:6px}
+details.acc .body h4{color:var(--ink);font-size:14px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+#breakdown details.acc:nth-of-type(1){background:#FFFFFF;border-left:6px solid var(--amber)}
+#breakdown details.acc:nth-of-type(2){background:#EAF2F5;border-left:6px solid var(--sky)}
+#breakdown details.acc:nth-of-type(3){background:#FFFBEA;border-left:6px solid var(--sun)}
+#breakdown details.acc:nth-of-type(4){background:#EEF0DC;border-left:6px solid var(--olive)}
+#breakdown details.acc:nth-of-type(5){background:#FFFFFF;border-left:6px solid var(--chartreuse)}
+#breakdown details.acc:nth-of-type(6){background:#EAF2F5;border-left:6px solid var(--olive)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 14px 28px -18px rgba(38,41,26,.45);background:#FFFFFF;border-top:5px solid var(--olive)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:var(--olive);color:#fff}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+tr.total td{background:var(--cream);font-weight:800}
+
+/* Pack */
+.tier{position:relative;overflow:hidden}
+.tier .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px;background:var(--cream);color:var(--ink)}
+.tier.hot{background:var(--olive);color:#fff}
+.tier.hot p,.tier.hot li{color:#EEF0DC}
+.tier.hot .tag{background:var(--amber);color:var(--ink)}
+.tier ul{padding-left:18px;margin:14px 0 0;color:var(--muted);font-size:15px}
+.tier.hot ul{color:#EEF0DC}
+.tier li{margin-bottom:6px}
+.price-note{font-size:14px;color:var(--muted);margin-top:16px}
+.disciplines{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.disc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.disc b{font-family:Fraunces,Georgia,serif;font-size:28px;display:block}
+.disc span{font-size:13px;color:var(--muted)}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:24px}
+.timeline::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:4px;background:linear-gradient(90deg,var(--sky),var(--sun),var(--amber),var(--olive));border-radius:4px}
+.phase{position:relative;padding:0 12px;text-align:center}
+.phase .dot{width:46px;height:46px;border-radius:50%;margin:0 auto 14px;background:var(--card);border:4px solid var(--amber);display:grid;place-items:center;font-weight:800;position:relative;z-index:1}
+.phase:nth-child(2) .dot{border-color:var(--sun)}
+.phase:nth-child(3) .dot{border-color:var(--chartreuse)}
+.phase:nth-child(4) .dot{border-color:var(--sky)}
+.phase:nth-child(5) .dot{border-color:var(--olive)}
+.phase h3{font-size:17px}
+.phase p{font-size:14px;color:var(--muted)}
+
+/* FAQ */
+details.faq{border-bottom:1px solid var(--line);padding:18px 0}
+details.faq summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--olive);font-size:24px;line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq p{color:var(--muted);margin:12px 0 0;max-width:80ch}
+
+/* Enquiry */
+.enquire{background:var(--ink);color:#F3F1EA;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.enquire::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--amber);opacity:.2}
+.enquire h2{color:#fff}
+.enquire p{color:#D6D9C4}
+.enquire .box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px;position:relative;z-index:1}
+.enquire .box li{margin-bottom:8px;color:#E7E9D8}
+.enquire .btn.primary{width:100%}
+
+section ul{list-style:none}
+section li{padding-left:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><circle cx='6' cy='6' r='6' fill='%23FCA308'/><path d='M3.2 6.2l1.8 1.8 3.8-3.8' stroke='%2326291A' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>") no-repeat 0 .3em/12px 12px}
+footer{padding:40px 0 56px;color:var(--muted);font-size:13px}
+footer p{max-width:100ch}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1000px){
+  .hero-grid,.explorer,.drawings{grid-template-columns:1fr}
+  .stage3d{height:520px}
+  .hero-stage{height:460px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .disciplines{grid-template-columns:1fr 1fr}
+  .enquire{grid-template-columns:1fr;padding:36px}
+  .timeline{grid-template-columns:1fr;gap:20px}
+  .timeline::before{display:none}
+  .phase{text-align:left;display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-items:start}
+  .phase .dot{margin:0}
+  .sheet-list{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .sheet-list button{white-space:nowrap;flex:0 0 auto}
+}
+@media (max-width:760px){
+  section{padding:64px 0}
+  nav.main{display:none}
+  .menu-btn{display:inline-flex}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  details.acc .body{grid-template-columns:1fr}
+  .hero{padding:48px 0}
+  .stage3d{height:460px}
+  .hero-stage{height:380px}
+  .enquire{padding:26px}
+  .toolbar{position:static;padding:10px 0 0;background:transparent}
+  .stage3d{display:flex;flex-direction:column}
+  .stage3d canvas{height:340px}
+  .slider{position:static;margin:8px 0 0}
+  .disciplines{grid-template-columns:1fr 1fr}
+  .stat b{font-size:26px}
+  .btn{width:100%}
+  .cta .btn{width:auto;flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 104V56a40 40 0 0 1 80 0v48z" fill="#FBFAF6" stroke="#6E750E" stroke-width="5"/><circle cx="60" cy="62" r="20" fill="#FCA308"/><path d="M20 88q10-7 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#8BA6BB" stroke-width="5"/><path d="M20 102q10-7 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#6E750E" stroke-width="3"/></svg><span class="bn"><span class="l1">Water Front Hotel Project</span><span class="l2">Ntantas Property and Asset Management</span></span></a>
+    <nav class="main" aria-label="Sections">
+      <a href="/book/">Concept book</a><a href="#explore">3D model</a>
+      <a href="#design">Design</a>
+      <a href="#drawings">Drawings</a>
+      <a href="#breakdown">Breakdown</a>
+      <a href="#pack">Concept pack</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+    <a class="btn primary menu-btn" href="#enquire" style="padding:10px 16px;font-size:14px">Enquire</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-hero-col></span>
+      <h1><span class="h1-row">A 12-storey waterfront hotel,</span><span class="h1-row">180 keys, ready for development partners.</span></h1>
+      <div class="sub-rows"><p class="lead">A glass guest tower rises from a stone podium beside the water, with a column-free ballroom, a rooftop Skybar and pool, and two basement levels.</p><p class="lead">Explore the building in 3D, read the design and drawings, and request the Concept and Feasibility Pack.</p></div>
+      <div class="cta">
+        <a class="btn primary" href="#pack">Request the concept pack</a>
+        <a class="btn ghost" href="#explore">Explore in 3D</a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-label="Animated 3D preview of the hotel">
+      <div id="heroCanvas" style="position:absolute;inset:0"></div>
+      <div class="tag">Drag to orbit · scroll to zoom · concept model</div>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div class="stat reveal"><b>180</b><span>keys on nine guest floors</span></div>
+    <div class="stat reveal"><b>12</b><span>storeys above ground, plus two basements</span></div>
+    <div class="stat reveal"><b>3,200 m²</b><span>waterfront site</span></div>
+    <div class="stat reveal"><b>≈480 m²</b><span>column-free ballroom</span></div>
+  </div>
+</div>
+
+<!-- CONCEPT BOOK -->
+<section id="book" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Concept book</span>
+    <h2>Read the concept book</h2>
+    <p class="sub">An annual-report style book covering the story, site, architecture, structure, white interior concept, departments and areas, guest floors and the ballroom, and next steps.</p>
+    <div class="grid2" style="align-items:stretch">
+      <article class="card">
+        <div class="ico c-amber">10</div>
+        <h3>Ten pages, page-turning</h3>
+        <p>Turn pages with the buttons, the arrow keys or a swipe on a phone.</p>
+        <div style="margin-top:18px"><a class="btn dark" href="/book/">Open the concept book</a></div>
+      </article>
+      <article class="card" style="background:#185161;color:#FFFFFF;border-color:#185161">
+        <div class="ico c-sun">WF</div>
+        <h3 style="color:#FFFFFF">Water Front Hotel <span style="color:#FCA308">Project</span></h3>
+        <p style="color:#E3ECEF">12 storeys · 180 keys · 3,200 m² waterfront site · ballroom of about 480 m²</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3D EXPLORER -->
+<section id="explore">
+  <div class="wrap">
+    <span class="eyebrow">Interactive 3D model</span>
+    <h2>Walk through the building</h2>
+    <p class="sub">Switch views, explode the floors to see the structure, and click any part of the building for its concept details. Colours follow the sunflower palette used across this showcase.</p>
+    <div class="explorer">
+      <div class="stage3d" id="explorer">
+        <div id="explorerCanvas" style="position:absolute;inset:0"></div>
+        <div class="toolbar" role="group" aria-label="Camera views">
+          <button class="chip" data-view="exterior" aria-pressed="true">Exterior</button>
+          <button class="chip" data-view="aerial" aria-pressed="false">Aerial</button>
+          <button class="chip" data-view="waterfront" aria-pressed="false">Waterfront</button>
+          <button class="chip" data-view="roof" aria-pressed="false">Roof and pool</button>
+          <button class="chip" data-view="basement" aria-pressed="false">Basement</button>
+          <button class="chip" data-view="spin" aria-pressed="false">Auto-rotate</button>
+        </div>
+        <div class="slider">
+          <label for="explode">Explode floors</label>
+          <input id="explode" type="range" min="0" max="100" value="0">
+          <span id="explodeVal">0%</span>
+        </div>
+      </div>
+      <aside class="info" aria-live="polite">
+        <span class="label" id="infoLabel">Building overview</span>
+        <h3 id="infoTitle">Glass tower on a stone podium</h3>
+        <p id="infoText">The podium holds the lobby, restaurant, bar and retail at ground level, and the ballroom and meeting rooms on level two. Nine guest floors sit above it, with a Skybar and pool on the roof.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 4px"><div style="border-top:3px solid var(--amber);padding-top:8px"><b style="display:block;font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;line-height:1.1">180</b><span style="font-size:13px;color:var(--muted)">keys on nine guest floors</span></div><div style="border-top:3px solid var(--sky);padding-top:8px"><b style="display:block;font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;line-height:1.1">12</b><span style="font-size:13px;color:var(--muted)">storeys above ground</span></div><div style="border-top:3px solid var(--sun);padding-top:8px"><b style="display:block;font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;line-height:1.1">≈480 m²</b><span style="font-size:13px;color:var(--muted)">column-free ballroom</span></div><div style="border-top:3px solid var(--olive);padding-top:8px"><b style="display:block;font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;line-height:1.1">≈112 m²</b><span style="font-size:13px;color:var(--muted)">roof pool</span></div></div>
+        <div class="legend">
+          <span><i style="background:var(--sky)"></i><b>Glass guest floors</b> · nine floors, 20 rooms each</span>
+          <span><i style="background:var(--amber)"></i><b>Ballroom</b> · column-free, about 480 m²</span>
+          <span><i style="background:#CFCBBF"></i><b>Core and structure</b> · concrete core and transfer trusses</span>
+          <span><i style="background:var(--olive)"></i><b>Roof pool and landscape</b> · Skybar and pool on level 12</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section id="design" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Concept and design</span>
+    <h2>A calm, layered massing</h2>
+    <p class="sub">The concept separates the public podium from the guest tower. Each part is planned to read clearly to guests, operators and the planning authority.</p>
+    <div class="grid3">
+      <article class="card reveal"><div class="ico c-amber">01</div><h3>Massing and façade</h3><p>A stone podium at ground and level two supports a glass tower of nine guest floors. The façade alternates glass and solid panels in a regular rhythm, and the tower is set back from the water.</p></article>
+      <article class="card reveal"><div class="ico c-sun">02</div><h3>Guest rooms</h3><p>Each guest floor holds twenty rooms, each 4.2 × 8.0 m, arranged either side of a 2.2 m corridor. Rooms share one service core, which keeps plumbing stacks and risers in one place.</p></article>
+      <article class="card reveal"><div class="ico c-chart">03</div><h3>Public floors</h3><p>The ground floor has a double-height lobby, a restaurant, a bar and retail. Level two has a ballroom of about 480 m², column-free, with 4.6 m clear height, and meeting rooms beside a kitchen.</p></article>
+      <article class="card reveal"><div class="ico c-sky">04</div><h3>Roof and wellness</h3><p>Level twelve holds an enclosed Skybar and wellness space, plus a roof pool of about 112 m² on an open terrace. Plant is placed on the roof to keep the guest floors clear.</p></article>
+      <article class="card reveal"><div class="ico c-cream">05</div><h3>Basement and services</h3><p>Two basement levels hold parking for about 50 cars, loading, back-of-house, plant and water storage of about 180 m³ in the concept.</p></article>
+      <article class="card reveal"><div class="ico c-olive" style="color:#fff">06</div><h3>Sustainability target</h3><p>The energy strategy, embodied carbon study and certification pathway are not yet developed. They are listed as outstanding items in the Concept and Feasibility Pack.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure">
+  <div class="wrap grid2" style="align-items:center;gap:48px">
+    <div>
+      <span class="eyebrow">Structure and escape</span>
+      <h2 style="white-space:nowrap;font-size:clamp(18px,2.4vw,30px)">A simple, buildable frame</h2>
+      <p class="sub">The structure is a reinforced concrete core with columns on an 8.4 m bay grid. Transfer trusses at podium level carry the tower over the column-free ballroom.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Element</th><th>Concept</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:800;color:var(--ink)">Core</td><td>Reinforced concrete, about 8.4 × 18.2 m, full height</td></tr>
+            <tr><td style="font-weight:800;color:var(--ink)">Column grid</td><td>8.4 m bays, columns about 0.6 × 0.6 m</td></tr>
+            <tr><td style="font-weight:800;color:var(--ink)">Transfer trusses</td><td>Three trusses at level two, about 1.3 m deep</td></tr>
+            <tr><td style="font-weight:800;color:var(--ink)">Foundation</td><td>Piled raft assumed; ground investigation not yet done</td></tr>
+            <tr><td style="font-weight:800;color:var(--ink)">Escape</td><td>Protected core stair and remote external stair S2, about 49 m between centres</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="paper reveal" style="padding:24px">
+      <div id="gridSvg"></div>
+      <p class="note-cap">Structural grid, concept only. Column positions are indicative and must be confirmed by the structural engineer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DRAWINGS -->
+<section id="drawings" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Architect drawings</span>
+    <h2>Plans and sections in detail</h2>
+    <p class="sub">Select a drawing to read it. Captions give the room sizes and the key areas. The drawings are concept sketches for coordination, not for construction.</p>
+    <div class="drawings">
+      <div class="sheet-list" id="sheetList" role="group" aria-label="Drawings"></div>
+      <div class="paper">
+        <div id="sheetView"></div>
+        <div class="legend-row" aria-label="Drawing key">
+          <span><i style="background:#F3F1EA;border:1px solid #999"></i>Marble and lobby</span>
+          <span><i style="background:#E7D3A8"></i>Oak and restaurant</span>
+          <span><i style="background:#DCD7C7"></i>Carpet</span>
+          <span><i style="background:#CFCBBF"></i>Core</span>
+          <span><i style="background:#8BA6BB"></i>Water</span>
+          <span><i style="background:#FCA308"></i>Ballroom</span>
+        </div>
+        <p class="note-cap" id="sheetNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAKDOWN -->
+<section id="breakdown">
+  <div class="wrap">
+    <span class="eyebrow">Building breakdown</span>
+    <h2>Each part, in detail</h2>
+    <p class="sub">Open each part for its layout, dimensions and the points a developer should check first.</p>
+
+    <details class="acc" open>
+      <summary>Ground floor: lobby, restaurant, bar and retail</summary>
+      <div class="body">
+        <div><h4>Layout</h4><ul><li>Double-height lobby with reception and lounge seating</li><li>Restaurant and bar on the eastern side, about 110 m² of dining in the concept</li><li>Retail at the western end, with its own entrance</li><li>Back-of-house and loading at the southeast corner</li></ul></div>
+        <div><h4>Check first</h4><ul><li>Frontage levels against the quay datum</li><li>Loading access and vehicle turning</li><li>Retail and food service licensing</li></ul></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Level two: ballroom, meetings and kitchen</summary>
+      <div class="body">
+        <div><h4>Layout</h4><ul><li>Column-free ballroom of about 480 m² (30 × 16 m), 4.6 m clear</li><li>Pre-function space on the western side</li><li>Three meeting rooms on the eastern side, next to the kitchen</li><li>Transfer trusses run beneath the ballroom ceiling</li></ul></div>
+        <div><h4>Check first</h4><ul><li>Ballroom clear area once services are added</li><li>Acoustic separation from guest rooms above</li><li>Kitchen extract routes to roof level</li></ul></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Guest floors: 20 rooms on each of nine levels</summary>
+      <div class="body">
+        <div><h4>Room module</h4><ul><li>Each room is 4.2 × 8.0 m, about 33.6 m² before corridors and services</li><li>Rooms sit either side of a 2.2 m corridor</li><li>About 917 m² per floor, 3.2 m floor-to-floor</li><li>Services stack in one core on each floor</li></ul></div>
+        <div><h4>Check first</h4><ul><li>Room mix: king and twin proportions</li><li>Accessible rooms and routes (accessibility plan not yet produced)</li><li>Acoustic performance between rooms</li></ul></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Level twelve: Skybar, wellness and roof pool</summary>
+      <div class="body">
+        <div><h4>Layout</h4><ul><li>Enclosed Skybar and wellness space on the western side</li><li>Open terrace on the eastern side</li><li>Roof pool of about 112 m² (20 × 5.6 m) in the concept</li><li>Plant on the roof, screened from the guest floors</li></ul></div>
+        <div><h4>Check first</h4><ul><li>Pool depth, structural loading and water treatment</li><li>Wind effects on the open terrace</li><li>Plant noise and vibration</li></ul></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Basement: parking, back-of-house and water storage</summary>
+      <div class="body">
+        <div><h4>Layout</h4><ul><li>Two levels, B1 and B2, each about 2,320 m² in the concept</li><li>Parking for about 50 cars, with accessible bays</li><li>Ramp access, loading dock and back-of-house</li><li>Water storage of about 180 m³ in the concept</li></ul></div>
+        <div><h4>Check first</h4><ul><li>Groundwater level and waterproofing</li><li>Flood risk for the lower levels</li><li>Ventilation and smoke control for the car park</li></ul></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Core, stairs and escape</summary>
+      <div class="body">
+        <div><h4>Layout</h4><ul><li>Core of about 8.4 × 18.2 m with lifts and the protected stair</li><li>External stair S2 on the east gable, a remote second escape route</li><li>Stair centres about 49 m apart in the concept</li></ul></div>
+        <div><h4>Check first</h4><ul><li>Escape distances and travel routes</li><li>Lift traffic analysis for 180 keys</li><li>Fire strategy sign-off by a fire engineer</li></ul></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- AREA SCHEDULE -->
+<section id="areas" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Area schedule</span>
+    <h2>Indicative areas by level</h2>
+    <p class="sub">Gross areas from the concept geometry. A quantity surveyor must reconcile these to gross internal, gross external and net areas.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Use</th><th>Footprint (m)</th><th class="num">Per level (m²)</th><th class="num">Total (m²)</th></tr></thead>
+        <tbody>
+          <tr><td>Basement B1–B2</td><td>Parking, back-of-house, plant, water</td><td>58 × 40</td><td class="num">2,320</td><td class="num">4,640</td></tr>
+          <tr><td>Ground</td><td>Lobby, restaurant, bar, retail</td><td>58 × 40</td><td class="num">2,320</td><td class="num">2,320</td></tr>
+          <tr><td>Level 2</td><td>Ballroom, meetings, kitchen</td><td>58 × 40</td><td class="num">2,320</td><td class="num">2,320</td></tr>
+          <tr><td>Levels 3–11 (×9)</td><td>20 keys per floor</td><td>50.4 × 18.2</td><td class="num">917</td><td class="num">8,256</td></tr>
+          <tr><td>Level 12</td><td>Skybar, wellness, roof pool, plant</td><td>50.4 × 18.2</td><td class="num">917</td><td class="num">917</td></tr>
+          <tr class="total"><td colspan="4">Above ground</td><td class="num">13,813</td></tr>
+          <tr class="total"><td colspan="4">Including basement</td><td class="num">18,453</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PACK -->
+<section id="pack">
+  <div class="wrap">
+    <span class="eyebrow">Developer Concept and Feasibility Pack</span>
+    <h2>What a development partner receives</h2>
+    <p class="sub">The pack sets out the concept, the figures, and the 40 items that consultants must produce before the scheme can be built. Access is released in three tiers.</p>
+    <div class="grid3">
+      <article class="card tier reveal"><span class="tag">Tier 1 · Open</span><h3>Public overview</h3><p>Available to anyone visiting this page.</p><ul><li>Key facts and headline figures</li><li>Interactive 3D model</li><li>Concept sketches and furnished plans</li></ul></article>
+      <article class="card tier hot reveal"><span class="tag">Tier 2 · Under NDA</span><h3>Concept and feasibility pack</h3><p>For qualified developers and investors.</p><ul><li>Area schedule and indicative areas</li><li>Outstanding-items register (40 items)</li><li>Code and approval matrix by country</li><li>Watermarked PDF of concept drawings</li></ul></article>
+      <article class="card tier reveal"><span class="tag">Tier 3 · Licence</span><h3>Development data room</h3><p>For parties taking the scheme forward.</p><ul><li>Financial model template</li><li>Consultant reports as they are issued</li><li>Building information model files, once produced</li></ul></article>
+    </div>
+    <div class="disciplines reveal">
+      <div class="disc"><b>40</b><span>outstanding items</span></div>
+      <div class="disc"><b>17</b><span>specialist disciplines</span></div>
+      <div class="disc"><b>6</b><span>country code regimes to confirm</span></div>
+      <div class="disc"><b>0</b><span>items started so far</span></div>
+    </div>
+    <p class="price-note">Tier 2 and Tier 3 are released after a signed non-disclosure agreement or licence. The concept pack is not a design, a planning application, a construction document or an offer.</p>
+    <div style="margin-top:22px"><a class="btn dark" href="#enquire">Request Tier 2 access</a></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Development roadmap</span>
+    <h2>From concept to opening</h2>
+    <p class="sub">The next phase depends on the site location, the surveys and the appointment of a design team.</p>
+    <div class="timeline">
+      <div class="phase"><div class="dot">1</div><h3>Concept</h3><p>Complete. Massing, areas and structure are set out.</p></div>
+      <div class="phase"><div class="dot">2</div><h3>Surveys</h3><p>Site, ground, flood, environment and utilities.</p></div>
+      <div class="phase"><div class="dot">3</div><h3>Design development</h3><p>Architect and engineers develop the design and certify it.</p></div>
+      <div class="phase"><div class="dot">4</div><h3>Planning and approval</h3><p>Planning, building control and any higher-risk gateways.</p></div>
+      <div class="phase"><div class="dot">5</div><h3>Tender and build</h3><p>Cost plan, procurement, construction and handover.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:920px">
+    <span class="eyebrow">Questions</span>
+    <h2>Frequently asked</h2>
+    <p class="sub">Answers reflect the concept stage. Where a figure is unconfirmed, we say so.</p>
+    <details class="faq"><summary>Is this a finished design?</summary><p>No. It is a concept with massing, areas, a structural approach and sketch drawings. It must be developed by a licensed architect and engineers before it can be built.</p></details>
+    <details class="faq"><summary>Which codes apply?</summary><p>That depends on the country. The code matrix in the pack lists the regimes to confirm for England, the EU, the United States, the UAE, Singapore and Nigeria. A local specialist must confirm each one.</p></details>
+    <details class="faq"><summary>Does the building need a special approval in England?</summary><p>Probably. The roof is about 46 m high, which is above the 18 m threshold for higher-risk buildings under the Building Safety Act 2022. Confirm this with a principal designer.</p></details>
+    <details class="faq"><summary>Are the figures verified?</summary><p>No. Areas and dimensions come from the concept model and must be reconciled by a quantity surveyor and the design team. Three figures were corrected in the concept model and are listed in the pack.</p></details>
+    <details class="faq"><summary>What does the Tier 2 pack cost?</summary><p>Terms are agreed individually on request. Enquire to receive the non-disclosure agreement and pricing.</p></details>
+    <details class="faq"><summary>Can I see the full 3D model?</summary><p>Yes. The interactive model on this page shows the massing, floors, ballroom, roof pool and basement. The detailed model files are released in Tier 3.</p></details>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section id="enquire">
+  <div class="wrap">
+    <div class="enquire reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--sun)">Next step</span>
+        <h2>Request the Concept and Feasibility Pack</h2>
+        <p>Tell us who you are and what you are looking for. We will send the non-disclosure agreement and the Tier 2 access details.</p>
+      </div>
+      <div class="box">
+        <ul style="padding-left:18px;margin:0 0 20px">
+          <li>Your name, company and role</li>
+          <li>Country where you would develop or operate</li>
+          <li>Your interest: development, investment or operation</li>
+          <li>Expected timing</li>
+        </ul>
+        <a class="btn primary" href="mailto:enquiries@ntantasholdings.com?subject=Waterfront%20hotel%20concept%20pack%20request">Email the enquiry team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept stage only. Figures are indicative and have not been verified by a licensed architect, engineer or quantity surveyor. Nothing on this page is an offer, a planning application or a construction document.</p>
+    <p>Dimensions are in metres unless stated. Building codes and approvals depend on the country and must be confirmed with local specialists.</p>
+    <p>Ntantas Property and Asset Management · Ntantas-HCO project. Ntantas-HCO website: <a href="https://www.ntantasholdings.com" target="_blank" rel="noopener">www.ntantasholdings.com</a></p>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Palette
+const C = {olive:0x6E750E, chart:0xC6BA02, amber:0xFCA308, sun:0xFFC70A, cream:0xFDE8AC, sky:0x8BA6BB, paper:0xE9E6DC, ink:0x26291A, core:0xCFCBBF, slab:0xDCD5C2, podium:0xE6E0CF};
+
+// Shared building data (metres)
+const INFO = {
+  podium:{label:'Podium · ground', title:'Lobby, restaurant, bar and retail', text:'Double-height lobby, restaurant and bar on the east side, retail on the west, and back-of-house at the southeast corner. The podium footprint is 58 × 40 m, about 2,320 m² per level.'},
+  level2:{label:'Level two', title:'Ballroom and meetings', text:'A column-free ballroom of about 480 m² (30 × 16 m) with 4.6 m clear height, carried by transfer trusses. Pre-function space, three meeting rooms and a kitchen sit alongside.'},
+  ballroom:{label:'Ballroom', title:'Column-free ballroom, about 480 m²', text:'Clear height 4.6 m. The transfer trusses that carry the tower run beneath the ceiling. The ballroom is the main event space on the site.'},
+  guest:{label:'Guest floors · levels 3 to 11', title:'Twenty rooms on each floor', text:'Each guest floor is about 917 m² with rooms of 4.2 × 8.0 m either side of a 2.2 m corridor. Floor-to-floor height is 3.2 m. Nine floors give 180 keys.'},
+  roof:{label:'Level twelve', title:'Skybar, wellness and roof pool', text:'An enclosed Skybar and wellness space, an open terrace, and a roof pool of about 112 m² (20 × 5.6 m) in the concept. Plant sits on the roof.'},
+  basement:{label:'Basement · B1 and B2', title:'Parking, back-of-house and water', text:'Two levels, each about 2,320 m². Parking for about 50 cars, loading, plant and about 180 m³ of water storage in the concept.'},
+  core:{label:'Core and stairs', title:'Core and escape stairs', text:'A reinforced concrete core of about 8.4 × 18.2 m with lifts and the protected stair. The external stair S2 on the east gable gives a remote second escape route, about 49 m from the core stair between centres.'}
+};
+
+function setInfo(k){
+  const d = INFO[k]; if(!d) return;
+  document.getElementById('infoLabel').textContent = d.label;
+  document.getElementById('infoTitle').textContent = d.title;
+  document.getElementById('infoText').textContent = d.text;
+}
+
+// Shared geometry builder
+function buildBuilding(scene, opts){
+  const g = new THREE.Group();
+  scene.add(g);
+  const pickable = [];
+  const floats = [];
+  const edgeMat = new THREE.LineBasicMaterial({color:0x2B2F1A, transparent:true, opacity:.45});
+  const glassMat = new THREE.MeshStandardMaterial({color:C.sky, roughness:.15, metalness:.25, transparent:true, opacity:.5});
+  const stoneMat = new THREE.MeshStandardMaterial({color:C.podium, roughness:.9});
+  const podLowMat = new THREE.MeshStandardMaterial({color:C.slab, roughness:.9});
+  const coreMat = new THREE.MeshStandardMaterial({color:C.core, roughness:.8});
+  const ballMat = new THREE.MeshStandardMaterial({color:C.amber, emissive:C.amber, emissiveIntensity:.35, roughness:.4});
+  const waterMat = new THREE.MeshStandardMaterial({color:C.sky, roughness:.1, metalness:.2, transparent:true, opacity:.85});
+  const roofMat = new THREE.MeshStandardMaterial({color:0xEFEDE6, roughness:.8});
+  const baseMat = new THREE.MeshStandardMaterial({color:C.sky, transparent:true, opacity:.2, roughness:.6});
+
+  function add(mesh, key, info){
+    mesh.userData = {key, info};
+    if (info) pickable.push(mesh);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), edgeMat));
+    g.add(mesh);
+    return mesh;
+  }
+  // Podium ground and level two
+  const pg = add(new THREE.Mesh(new THREE.BoxGeometry(58,6,40), stoneMat), 'podium', true);
+  pg.position.y = 3;
+  const p2 = add(new THREE.Mesh(new THREE.BoxGeometry(58,6.3,40), podLowMat), 'level2', true);
+  p2.position.y = 9.15;
+  // Ballroom
+  const bal = add(new THREE.Mesh(new THREE.BoxGeometry(30,4.6,16), ballMat), 'ballroom', true);
+  bal.position.set(-5,8.3,0);
+  const ballLight = new THREE.PointLight(C.amber, 30, 70, 1.4);
+  ballLight.position.set(-5,9,0);
+  g.add(ballLight);
+  // Guest floors with explode offsets
+  for (let i = 0; i < 9; i++){
+    const y0 = 12.3 + i*3.2;
+    const f = add(new THREE.Mesh(new THREE.BoxGeometry(50.4,3.2,18.2), glassMat), 'guest', true);
+    f.position.y = y0 + 1.6;
+    floats.push({obj:f, base:f.position.y, k:(i+1)*0.35});
+  }
+  // Roof and pool
+  const roof = add(new THREE.Mesh(new THREE.BoxGeometry(50.4,4.5,18.2), roofMat), 'roof', true);
+  roof.position.y = 42.1 + 2.25;
+  floats.push({obj:roof, base:roof.position.y, k:10*0.35});
+  const pool = new THREE.Mesh(new THREE.BoxGeometry(20,0.15,5.6), waterMat);
+  pool.position.set(-8,44.6,0);
+  g.add(pool);
+  // Basement
+  const bm = add(new THREE.Mesh(new THREE.BoxGeometry(58,7.6,40), baseMat), 'basement', true);
+  bm.position.y = -3.8;
+  // Core
+  const cm = add(new THREE.Mesh(new THREE.BoxGeometry(8.4,46.6,18.2), coreMat), 'core', true);
+  cm.position.set(-21,23.3,0);
+  // Columns (visual only)
+  const colMat = new THREE.MeshStandardMaterial({color:0x5E6670, metalness:.5, roughness:.4});
+  const cg = new THREE.BoxGeometry(0.6,46.6,0.6);
+  for (const x of [-25.2,-16.8,-8.4,0,8.4,16.8,25.2]) for (const z of [-9.1,-1.1,1.1,9.1]){
+    const c = new THREE.Mesh(cg, colMat); c.position.set(x,23.3,z); g.add(c);
+  }
+  // Trusses
+  for (const z of [-9.1,0,9.1]){
+    const t = new THREE.Mesh(new THREE.BoxGeometry(50.4,1.3,0.8), colMat);
+    t.position.set(0,11.45,z); g.add(t);
+  }
+  // External stair S2
+  const s2 = new THREE.Mesh(new THREE.BoxGeometry(3.5,46.6,6), colMat);
+  s2.position.set(28.2,23.3,0); g.add(s2);
+  return {group:g, pickable, floats, ballLight, glassMat, ballMat, waterMat};
+}
+
+function makeRenderer(el){
+  const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.shadowMap.enabled = true;
+  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  el.appendChild(r.domElement);
+  return r;
+}
+function lights(scene){
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7b7456, 1.05));
+  const sun = new THREE.DirectionalLight(0xfff3d6, 1.7);
+  sun.position.set(120,160,90);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:1,far:600});
+  scene.add(sun);
+  return sun;
+}
+function ground(scene){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.MeshStandardMaterial({color:0xD4CDB8, roughness:1}));
+  m.rotation.x = -Math.PI/2; m.position.y = -8; m.receiveShadow = true;
+  scene.add(m);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400,140), new THREE.MeshStandardMaterial({color:C.sky, roughness:.25, transparent:true, opacity:.75}));
+  sea.rotation.x = -Math.PI/2; sea.position.set(0,-7.9,-150);
+  scene.add(sea);
+}
+
+// Hero scene (auto-orbit with gentle float)
+const heroEl = document.getElementById('heroCanvas');
+const heroR = makeRenderer(heroEl);
+const heroScene = new THREE.Scene();
+const heroCam = new THREE.PerspectiveCamera(36, 1, 1, 1000);
+heroCam.position.set(120,70,140);
+const heroCtl = new OrbitControls(heroCam, heroR.domElement);
+heroCtl.target.set(0,22,0);
+heroCtl.enableDamping = true;
+heroCtl.enablePan = false;
+heroCtl.minDistance = 90; heroCtl.maxDistance = 300;
+heroCtl.maxPolarAngle = Math.PI*0.48;
+heroCtl.autoRotate = !RM; heroCtl.autoRotateSpeed = 0.6;
+const heroSun = lights(heroScene);
+ground(heroScene);
+const heroB = buildBuilding(heroScene, {});
+heroB.floats.forEach(f => f.obj.position.y = f.base);
+
+// Explorer scene
+const exEl = document.getElementById('explorerCanvas');
+const exR = makeRenderer(exEl);
+const exScene = new THREE.Scene();
+const exCam = new THREE.PerspectiveCamera(38, 1, 1, 1000);
+exCam.position.set(150,80,170);
+const exCtl = new OrbitControls(exCam, exR.domElement);
+exCtl.target.set(0,22,0);
+exCtl.enableDamping = true;
+exCtl.minDistance = 40; exCtl.maxDistance = 400;
+exCtl.maxPolarAngle = Math.PI*0.49;
+lights(exScene);
+ground(exScene);
+const exB = buildBuilding(exScene, {});
+let exploded = 0;
+function applyExplode(){
+  for (const f of exB.floats) f.obj.position.y = f.base + exploded * f.k;
+}
+const VIEWS = {
+  exterior:{p:[150,80,170], t:[0,22,0]},
+  aerial:{p:[0,230,130], t:[0,10,0]},
+  waterfront:{p:[60,36,120], t:[0,22,0]},
+  roof:{p:[-70,80,60], t:[-6,46,0]},
+  basement:{p:[90,8,110], t:[0,-2,0]}
+};
+let tween = null, spin = false;
+function goView(k){
+  if (k === 'spin'){ spin = !spin; document.querySelector('[data-view="spin"]').setAttribute('aria-pressed', String(spin)); return; }
+  const v = VIEWS[k]; if(!v) return;
+  tween = {fp:exCam.position.clone(), ft:exCtl.target.clone(), tp:new THREE.Vector3(...v.p), tt:new THREE.Vector3(...v.t), s:0};
+  document.querySelectorAll('[data-view]').forEach(b => { if (b.dataset.view !== 'spin') b.setAttribute('aria-pressed', String(b.dataset.view === k)); });
+  spin = false; document.querySelector('[data-view="spin"]').setAttribute('aria-pressed','false');
+}
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goView(b.dataset.view)));
+document.getElementById('explode').addEventListener('input', e => {
+  exploded = e.target.value / 100;
+  document.getElementById('explodeVal').textContent = e.target.value + '%';
+  applyExplode();
+});
+
+// Click picking in explorer
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let downAt = null;
+exR.domElement.addEventListener('pointerdown', e => downAt = [e.clientX, e.clientY]);
+exR.domElement.addEventListener('pointerup', e => {
+  if (!downAt) return;
+  const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null;
+  if (moved > 5) return;
+  const r = exR.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left)/r.width)*2-1, -((e.clientY - r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc, exCam);
+  const hit = ray.intersectObjects(exB.pickable, false)[0];
+  if (hit && hit.object.userData.key) setInfo(hit.object.userData.key);
+});
+
+// Resize
+function fit(r, cam, el){
+  const w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;
+  r.setSize(w, h, false);
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+}
+function resizeAll(){
+  fit(heroR, heroCam, heroEl);
+  fit(exR, exCam, exEl);
+}
+addEventListener('resize', resizeAll);
+resizeAll();
+
+// Animation loop
+let last = performance.now(), t = 0;
+function frame(now){
+  const dt = Math.min((now - last)/1000, 0.05); last = now; t += dt;
+  heroB.floats.forEach((f,i) => { f.obj.position.y = f.base + (RM ? 0 : Math.sin(t*0.8 + i*0.4)*0.25); });
+  heroB.ballLight.intensity = 26 + (RM ? 0 : Math.sin(t*1.6)*6);
+  exB.ballLight.intensity = 26 + (RM ? 0 : Math.sin(t*1.6)*6);
+  if (spin){ exCam.position.applyAxisAngle(new THREE.Vector3(0,1,0), dt*0.25); }
+  if (tween){
+    tween.s = Math.min(1, tween.s + dt*0.7);
+    const s = tween.s, e = s < 0.5 ? 4*s*s*s : 1 - Math.pow(-2*s+2,3)/2;
+    exCam.position.lerpVectors(tween.fp, tween.tp, e);
+    exCtl.target.lerpVectors(tween.ft, tween.tt, e);
+    if (s >= 1) tween = null;
+  }
+  heroCtl.update(); exCtl.update();
+  heroR.render(heroScene, heroCam);
+  exR.render(exScene, exCam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Gridded structural diagram (SVG, built from data)
+const GX = [-25.2,-16.8,-8.4,0,8.4,16.8,25.2], GZ = [-9.1,-1.1,1.1,9.1];
+const PLAN = (x,z) => [(x+29)*9+30, (z+20)*9+30];
+const SEC = (x,y) => [(x+29)*7+60, 420-(y+7.6)*7];
+
+function svgOf(s){
+  const P = s.sec ? SEC : PLAN;
+  let g = '', t = '';
+  for (const it of s.items){
+    if (it[0] === 'r'){
+      const a = P(it[1],it[2]), b = P(it[3],it[4]);
+      g += `<rect x="${Math.min(a[0],b[0]).toFixed(1)}" y="${Math.min(a[1],b[1]).toFixed(1)}" width="${Math.abs(b[0]-a[0]).toFixed(1)}" height="${Math.abs(b[1]-a[1]).toFixed(1)}" class="${it[5]||''}"/>`;
+    } else if (it[0] === 'l'){
+      const a = P(it[1],it[2]), b = P(it[3],it[4]);
+      g += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${it[5]||''}"/>`;
+    } else if (it[0] === 't'){
+      const a = P(it[1],it[2]);
+      t += `<text x="${a[0].toFixed(1)}" y="${a[1].toFixed(1)}" text-anchor="middle">${it[3]}</text>`;
+    } else if (it[0] === 'h'){
+      t += `<text x="16" y="28" class="title">${it[1]}</text>`;
+    }
+  }
+  return `<svg viewBox="${s.vb}" role="img" aria-label="${s.name}"><g class="plan">${g}</g><g class="labels">${t}</g></svg>`;
+}
+
+// Grid diagram
+const gridItems = [['r',-29,-20,29,20,'podium'],['r',-25.2,-9.1,25.2,9.1,'tower']];
+for (const x of GX) gridItems.push(['l',x,-12,x,12,'dash thin']);
+for (const z of GZ) gridItems.push(['l',-27,z,27,z,'dash thin']);
+GX.forEach((x,i) => gridItems.push(['t',x,-13,String(i+1)]));
+['A','B','C','D'].forEach((l,i) => gridItems.push(['t',-28,GZ[i],l]));
+for (const x of GX) for (const z of GZ) gridItems.push(['r',x-0.3,z-0.3,x+0.3,z+0.3,'core']);
+gridItems.push(['r',-25.2,-9.1,-16.8,9.1,'core']);
+document.getElementById('gridSvg').innerHTML = svgOf({vb:'0 0 600 440', name:'Structural grid', items:gridItems});
+
+// Drawings data
+const guestItems = [['r',-25.2,-9.1,25.2,9.1,'carpet'],['r',-25.2,-9.1,-16.8,9.1,'core'],['r',25.2,-3,28.7,3,'core'],['t',-21,0,'Core'],['t',27,-4.5,'S2']];
+for (let j = 0; j < 10; j++){
+  const x = -16.8 + 4.2*j;
+  guestItems.push(['r',x,-9.1,x+4.2,-1.1,'room']);
+  guestItems.push(['r',x,1.1,x+4.2,9.1,'room']);
+  guestItems.push(['r',x+1.1,-8.6,x+3.1,-7.2,'carpet']);
+  guestItems.push(['r',x+1.1,6.7,x+3.1,8.2,'carpet']);
+}
+guestItems.push(['r',-16.8,-1.1,25.2,1.1,'carpet']);
+guestItems.push(['t',4.2,0.4,'Corridor 2.2 m']);
+
+const SHEETS = [
+  {id:'ground', name:'Ground floor', sub:'Lobby, restaurant, retail', vb:'0 0 600 440', items:[
+    ['h','Ground floor · lobby and F&amp;B'],
+    ['r',-29,-20,29,20,'marble'],['r',4,-20,29,-6,'oak'],['r',-29,8,-15,20,'oak'],['r',18,8,29,20,'carpet'],
+    ['r',-25.2,-9.1,-16.8,9.1,'core'],['r',25.2,-3,28.7,3,'core'],['r',-25.2,-9.1,25.2,9.1,'dash'],
+    ['r',-14,-3,-8,3,'oak'],
+    ['t',-17,4,'Lobby · double height'],['t',16.5,-13,'Restaurant and bar'],['t',-22,14,'Retail'],['t',23.5,14,'BOH and loading'],['t',-21,-6,'Core and lifts'],['t',27,-4.5,'S2']
+  ], note:'Double-height lobby with reception and lounge. Restaurant and bar on the east, retail on the west, back-of-house and loading at the southeast. Footprint 58 × 40 m.'},
+
+  {id:'l2', name:'Level two', sub:'Ballroom and meetings', vb:'0 0 600 440', items:[
+    ['h','Level two · ballroom and meetings'],
+    ['r',-29,-20,29,20,'marble'],['r',-20,-8,10,8,'ball'],['r',10,-20,29,-8,'oak'],['r',10,8,29,20,'oak'],['r',10,-6,29,6,'core'],
+    ['r',-25.2,-9.1,25.2,9.1,'dash'],
+    ['t',-5,1,'Ballroom ≈480 m²'],['t',-24.5,14,'Pre-function'],['t',19.5,-14,'Meeting 1'],['t',19.5,14,'Meetings 2 and 3'],['t',19.5,0,'Kitchen'],
+    ['l',-25.2,-9.1,25.2,-9.1,'bold'],['l',-25.2,0,25.2,0,'bold'],['l',-25.2,9.1,25.2,9.1,'bold'],
+    ['t',0,-16,'Transfer trusses T1 to T3, 1.3 m deep']
+  ], note:'Column-free ballroom of about 480 m² (30 × 16 m) with 4.6 m clear height. Three transfer trusses carry the tower above.'},
+
+  {id:'guest', name:'Typical guest floor', sub:'Levels 3 to 11, 20 rooms', vb:'0 0 600 440', items:[
+    ['h','Typical guest floor · levels 3 to 11'], ...guestItems,
+    ['t',0,12,'20 keys · about 917 m² · 3.2 m floor-to-floor']
+  ], note:'Each room is 4.2 × 8.0 m, about 33.6 m² before corridors and services. Rooms sit either side of a 2.2 m corridor, served by one core.'},
+
+  {id:'roof', name:'Roof and pool', sub:'Level 12, Skybar and wellness', vb:'0 0 600 440', items:[
+    ['h','Level twelve · Skybar, wellness and pool'],
+    ['r',-25.2,-9.1,25.2,9.1,'tower'],['r',-25.2,-9.1,8,9.1,'core'],['r',8,-9.1,25.2,9.1,'dash'],
+    ['r',-19,-3.5,3,3.5,'water'],['r',12,-8,24,8,'podium'],
+    ['t',-8.6,6.5,'Skybar and wellness (enclosed)'],['t',16.6,6.5,'Open terrace'],['t',-8,0.5,'Pool ≈112 m²'],['t',18,0,'MEP plant']
+  ], note:'Enclosed Skybar and wellness on the west, open terrace on the east, and a roof pool of about 112 m² (20 × 5.6 m) in the concept.'},
+
+  {id:'base', name:'Basement', sub:'Parking, back-of-house, water', vb:'0 0 600 440', items:[
+    ['h','Basement B1 and B2 · parking and back-of-house'],
+    ['r',-29,-20,29,20,'carpet'],
+    ...[-27,-24.4,-21.8,-19.2,-16.6,-14,-11.4,-8.8].flatMap(x => [['r',x,-18,x+2.5,-12,'room'],['r',x,12,x+2.5,18,'room']]),
+    ['r',-25.2,-9.1,-16.8,9.1,'core'],['r',-7,-4,5,4,'dash'],['r',12,-9,29,9,'core'],
+    ['t',-21,0,'Core and lifts'],['t',-1,0.5,'Ramp'],['t',20.5,0.5,'BOH and water ≈180 m³']
+  ], note:'Two levels, each about 2,320 m². Parking for about 50 cars, loading dock, plant and about 180 m³ of water storage in the concept.'},
+
+  {id:'grid', name:'Structural grid', sub:'Columns and transfer', vb:'0 0 600 440', items:[
+    ['h','Structural grid · columns and transfer'],
+    ['r',-29,-20,29,20,'marble'],['r',-25.2,-9.1,25.2,9.1,'tower'],['r',-25.2,-9.1,-16.8,9.1,'core'],
+    ...GX.flatMap(x => [['l',x,-12,x,12,'dash thin']]),
+    ...GZ.flatMap(z => [['l',-27,z,27,z,'dash thin']]),
+    ...GX.map((x,i) => ['t',x,-13,String(i+1)]),
+    ...['A','B','C','D'].map((l,i) => ['t',-28,GZ[i],l]),
+    ...GX.flatMap(x => GZ.map(z => ['r',x-0.3,z-0.3,x+0.3,z+0.3,'core'])),
+    ['l',0,-20,0,20,'dash thin'],['t',3.5,18,'Expansion joint']
+  ], note:'Column grid at 8.4 m bays. Column positions and transfer trusses are indicative and must be confirmed by the structural engineer.'},
+
+  {id:'section', name:'Section A–A', sub:'East–west through core and ballroom', vb:'0 0 600 460', sec:true, items:[
+    ['h','Section A–A · east to west through core and ballroom'],
+    ['l',-29,0,29,0,'bold'],
+    ['r',-29,-7.6,29,0,'ground'],
+    ['r',-29,0,29,12.3,'podium'],
+    ['r',-20,6,10,10.6,'ball'],
+    ['r',-25.2,10.6,25.2,12.3,'core'],
+    ['r',-25.2,12.3,25.2,46.6,'tower'],
+    ...[1,2,3,4,5,6,7,8,9].map(i => ['l',-25.2,12.3+3.2*i,25.2,12.3+3.2*i,'thin']),
+    ['l',-25.2,42.1,25.2,42.1,'bold'],
+    ['r',-25.2,-7.6,-16.8,46.6,'core'],
+    ['r',-19,46.6,3,47.2,'water'],
+    ['t',-21,24,'Core'],['t',-5,8.4,'Ballroom, 4.6 m clear'],['t',0,11.2,'Transfer 1.3 m'],['t',-8,50,'Pool'],
+    ['t',35,46.6,'+46.6 roof'],['t',35,42.1,'+42.1 level 12'],['t',35,12.3,'+12.3 level 3'],['t',35,6,'+6.0 level 2'],['t',35,0,'±0.0 ground'],['t',35,-7.6,'−7.6 basement']
+  ], note:'Section through the core and ballroom. Levels are in metres above ground. Heights are concept and must be confirmed.'}
+];
+
+const list = document.getElementById('sheetList');
+const view = document.getElementById('sheetView');
+const note = document.getElementById('sheetNote');
+SHEETS.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.innerHTML = `${s.name}<small>${s.sub}</small>`;
+  b.addEventListener('click', () => showSheet(i));
+  list.appendChild(b);
+});
+function showSheet(i){
+  const s = SHEETS[i];
+  view.innerHTML = svgOf(s);
+  note.textContent = s.note;
+  [...list.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+}
+showSheet(0);
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<script>
+(function(){
+  function matchWidths(){
+    var a = document.querySelector('.brand .l1'), b = document.querySelector('.brand .l2');
+    if (!a || !b) return;
+    a.style.letterSpacing = ''; b.style.letterSpacing = '';
+    var wa = a.getBoundingClientRect().width, wb = b.getBoundingClientRect().width;
+    if (!wa || !wb) return;
+    if (wa > wb) b.style.letterSpacing = ((wa - wb) / b.textContent.length) + 'px';
+    else if (wb > wa) a.style.letterSpacing = ((wb - wa) / a.textContent.length) + 'px';
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchWidths); else matchWidths();
+  addEventListener('resize', matchWidths);
+})();
+</script>
+<script>
+(function(){
+  var S = [
+    {t:['A 12-storey waterfront hotel,','180 keys, ready for development partners.'], p:['A glass guest tower rises from a stone podium beside the water, with a column-free ballroom, a rooftop Skybar and pool, and two basement levels.','Explore the building in 3D, read the design and drawings, and request the Concept and Feasibility Pack.']},
+    {t:['A glass tower on a stone podium,','with a column-free ballroom by the water.'], p:['Nine guest floors of twenty rooms each, every room 4.2 × 8.0 m, served by one core.','The ballroom is about 480 m² with 4.6 m clear height and no columns.']},
+    {t:['A rooftop Skybar and pool,','above nine guest floors.'], p:['An enclosed Skybar and wellness space, with a roof pool of about 112 m² on the terrace.','Two basement levels give parking for about 50 cars, loading and back-of-house.']},
+    {t:['A concept ready for feasibility,','not yet a finished design.'], p:['Massing, areas, structure and escape are set out, with 40 items still to be produced.','Request the Concept and Feasibility Pack to take the next step.']}
+  ];
+  var col = document.querySelector('[data-hero-col]').parentNode;
+  var html = "<div class='hslides'>";
+  S.forEach(function(s, i){
+    html += "<div class='hslide" + (i === 0 ? ' is-on' : '') + "'><span class='eyebrow'>Development opportunity · concept stage</span><h1><span class='h1-row'>" + s.t[0] + "</span><span class='h1-row'>" + s.t[1] + "</span></h1><div class='sub-rows'><p class='lead'>" + s.p[0] + "</p><p class='lead'>" + s.p[1] + "</p></div><div class='cta'><a class='btn primary' href='#pack'>Request the concept pack</a><a class='btn ghost' href='#explore'>Explore in 3D</a></div></div>";
+  });
+  html += "</div><div class='hdots' role='tablist' aria-label='Hero slides'>" + S.map(function(_, i){ return "<button type='button' role='tab' aria-label='Slide " + (i + 1) + "' aria-selected='" + (i === 0) + "'></button>"; }).join('') + '</div>';
+  col.innerHTML = html;
+  var btns = col.querySelectorAll('.hdots button'), slides = col.querySelectorAll('.hslide'), cur = 0, timer = null;
+  function show(n){
+    cur = (n + slides.length) % slides.length;
+    slides.forEach(function(el, i){ el.classList.toggle('is-on', i === cur); });
+    btns.forEach(function(b, i){ b.setAttribute('aria-selected', String(i === cur)); });
+  }
+  function restart(){
+    clearInterval(timer);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function(){ show(cur + 1); }, 6500);
+  }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); restart(); }); });
+  col.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  col.addEventListener('mouseleave', restart);
+  restart();
+})();
+</script>
+<script>
+(function(){
+  var S = [
+    {t:['180 keys by the water','12 storeys, one concept'], p:['Glass tower, stone podium, ballroom and roof pool.','Explore the 3D model, drawings and concept pack.']},
+    {t:['Glass tower, stone base','and a column-free ballroom'], p:['Nine guest floors, twenty rooms each, one core.','Ballroom about 480 m², no columns, 4.6 m clear.']},
+    {t:['Rooftop Skybar and pool','above the guest floors'], p:['Enclosed Skybar, wellness and a 112 m² roof pool.','Two basements: parking for 50 cars, plus services.']},
+    {t:['Ready for feasibility,','not yet a finished design'], p:['Massing, areas, structure set; 40 items to produce.','Request the Concept and Feasibility Pack to proceed.']}
+  ];
+  var col = document.querySelector('.hslides').parentNode;
+  var st = document.createElement('style');
+  st.textContent = '.hslide h1,.sub-rows{width:100%;max-width:640px}.hslide h1{font-size:clamp(26px,4.2vw,50px)}.hslide h1 .h1-row,.sub-rows .lead{display:block;white-space:nowrap}.sub-rows .lead{max-width:none;font-size:clamp(12px,1.5vw,17px)}';
+  document.head.appendChild(st);
+  var html = "<div class='hslides'>";
+  S.forEach(function(s, i){
+    html += "<div class='hslide" + (i === 0 ? ' is-on' : '') + "'><span class='eyebrow'>Development opportunity · concept stage</span><h1><span class='h1-row'>" + s.t[0] + "</span><span class='h1-row'>" + s.t[1] + "</span></h1><div class='sub-rows'><p class='lead'>" + s.p[0] + "</p><p class='lead'>" + s.p[1] + "</p></div><div class='cta'><a class='btn primary' href='#pack'>Request the concept pack</a><a class='btn ghost' href='#explore'>Explore in 3D</a></div></div>";
+  });
+  html += "</div><div class='hdots' role='tablist' aria-label='Hero slides'>" + S.map(function(_, i){ return "<button type='button' role='tab' aria-label='Slide " + (i + 1) + "' aria-selected='" + (i === 0) + "'></button>"; }).join('') + '</div>';
+  col.innerHTML = html;
+  var btns = col.querySelectorAll('.hdots button'), slides = col.querySelectorAll('.hslide'), cur = 0, timer = null;
+  function show(n){
+    cur = (n + slides.length) % slides.length;
+    slides.forEach(function(el, i){ el.classList.toggle('is-on', i === cur); });
+    btns.forEach(function(b, i){ b.setAttribute('aria-selected', String(i === cur)); });
+  }
+  function restart(){
+    clearInterval(timer);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function(){ show(cur + 1); }, 6500);
+  }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); restart(); }); });
+  col.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  col.addEventListener('mouseleave', restart);
+  restart();
+})();
+</script>
+</body>
+</html>
