@@ -1,12 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ibeno Beach Coastal City: living digital twin</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,Arial,sans-serif;background:#bfe3f5}canvas{display:block;touch-action:none}
 #top{position:fixed;left:0;right:0;top:0;background:rgba(8,44,92,.95);color:#fff;padding:8px 10px;z-index:3}#top b{font-size:15px}#top a{color:#FFC531;float:right;font-size:13px}
-.row{display:flex;gap:6px;overflow-x:auto;padding-top:6px}button{flex:none;border:0;border-radius:99px;padding:8px 12px;font-weight:700;font-size:12.5px;background:#fff;color:#12213d;cursor:pointer}button.on{background:#FFC531}
+.row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-top:6px}button{flex:none;border:0;border-radius:99px;padding:8px 12px;font-weight:700;font-size:12.5px;background:#fff;color:#12213d;cursor:pointer}button.on{background:#FFC531}
 #info{position:fixed;left:10px;bottom:10px;max-width:380px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:3;font-size:13.5px;color:#12213d;max-height:38%;overflow:auto}#info h3{margin:0 0 6px;font-size:16px}#info ul{margin:6px 0 0;padding-left:18px}#info .x{float:right;background:#eef}
 .lb{position:fixed;left:0;top:0;transform:translate(-50%,-100%);background:#12213d;color:#fff;font-size:11.5px;font-weight:700;padding:3px 7px 3px 3px;border-radius:99px;white-space:nowrap;cursor:pointer;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .lb i{font-style:normal;display:inline-block;min-width:17px;text-align:center;background:#FFC531;color:#12213d;border-radius:99px;margin-right:5px;padding:0 3px}.lb.l{background:#c0392b;padding-left:8px}.lb.d{background:#FFC531;color:#12213d;font-size:12.5px;padding:5px 10px}.lb.t{background:#fff;color:#12213d;padding-left:8px}
-@media(max-width:600px){#info{right:10px;max-width:none}}.clean #top,.clean #info{display:none}</style></head><body>
-<div id="top"><a href="index.html">&larr; Website</a><b>Ibeno Beach Coastal City</b> <span style="font-size:11px">living digital twin &middot; concept</span><div class="row" id="views"></div><div class="row" id="tog"></div></div><div id="info" hidden></div>
+.lb i{margin:0}.lb.d,.lb:not(.l):not(.t){padding:3px;background:#12213d}.lb.d i{min-width:24px;line-height:24px;font-size:13px}
+#side{position:fixed;right:8px;top:104px;bottom:10px;width:250px;z-index:2;display:flex;flex-direction:column;pointer-events:none}#side>*{pointer-events:auto}#sbtn{display:none;align-self:flex-end;background:#FFC531}
+#slist{overflow:auto;background:rgba(255,255,255,.95);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}#slist h4{margin:8px 6px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5a6785}
+.it{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border-radius:9px;padding:6px;font-size:12.5px;background:transparent}.it.on{background:#FFC531}.it i{font-style:normal;flex:none;width:22px;height:22px;line-height:22px;text-align:center;border-radius:99px;font-size:11.5px;color:#12213d}.it i.x{background:#e6ecf7!important}
+#cap{display:none;position:fixed;left:10px;bottom:14px;z-index:3;background:#c0392b;color:#fff;font-weight:800;font-size:14px;padding:9px 14px;border-radius:99px}
+@media(max-width:600px){#info{right:10px;max-width:none}#side{width:200px;bottom:auto;max-height:66%}#sbtn{display:block}#slist{display:none}#side.open #slist{display:block;margin-top:6px}}.clean #side{display:none}.clean #top,.clean #info{display:none}</style></head><body>
+<div id="side"><button id="sbtn" onclick="this.parentNode.classList.toggle('open')">&#9776; Places</button><div id="slist"></div></div><div id="top"><a href="index.html">&larr; Website</a><b>Ibeno Beach Coastal City</b> <span style="font-size:11px">living digital twin &middot; concept</span><div class="row" id="views"></div><div class="row" id="tog"></div></div><div id="info" hidden></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -170,7 +175,6 @@ function boat(len,wid,hull,top,kind){const g=new THREE.Group();S.add(g);const sh
 const yachts=[];for(let i=0;i<12;i++){const sail=i%3===0;yachts.push({g:boat(sail?9:13,sail?3:4.4,sail?'#c0392b':'#ffffff',sail?'#ffffff':['#1457D9','#FFC531','#D6336C'][i%3],sail?'sail':'yacht'),cx:120+i*82,cz:58+rnd()*70,rx:28+rnd()*40,rz:9+rnd()*14,sp:(.08+rnd()*.1)*(i%2?1:-1),ph:rnd()*6})}
 const liner=boat(92,17,'#12356b','#e8442e','ship'),cargo=boat(70,15,'#7a2e1e','#fff','cargo'),ferry=boat(26,8,'#1E8A5A','#FFC531','yacht'),navy1=boat(30,6,'#6d7684','#33415C','yacht'),jet=[];for(let i=0;i<5;i++)jet.push(boat(4,1.6,'#FFC531','#e8442e','yacht'));
 const crane=new THREE.Group();crane.position.set(1001,0,-27);S.add(crane);for(const q of[-6,6])box(q,0,0,1,16,1,'#e8442e',crane);box(0,16,0,14,1.2,1.4,'#e8442e',crane);box(0,16,8,1.2,1,18,'#e8442e',crane);const load=new THREE.Group();crane.add(load);box(0,0,0,5,2,2.6,'#1457D9',load);box(0,2,0,.15,8,.15,'#222',load);
-const chop=new THREE.Group();S.add(chop);box(0,0,0,5,2.2,2.2,'#c0392b',chop);box(-4.4,.8,0,5,.5,.5,'#c0392b',chop);const rotor=box(0,2.4,0,11,.15,.7,'#222',chop);
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),sm=t=>ease(Math.max(0,Math.min(1,t)));
 function sail(g,x,z,h,t){g.position.set(x,-.7+Math.sin(t*1.7+x)*.25,z);g.rotation.y=h;g.userData.wake.visible=true}
 function step(t){waves(t);foam.position.z=.6+Math.sin(t*.9)*1.2;foam2.position.z=4+Math.sin(t*.9+2)*1.6;
@@ -193,7 +197,61 @@ function step(t){waves(t);foam.position.z=.6+Math.sin(t*.9)*1.2;foam2.position.z
  sail(navy1,1070+Math.sin(t*.12)*60,30+Math.cos(t*.12)*14,Math.cos(t*.12)>0?0:Math.PI,t);
  jet.forEach((j,i)=>{const a=t*(.55+i*.07)+i*2;sail(j,200+i*150+Math.cos(a)*30,26+Math.sin(a)*9,-a-Math.PI/2,t)});
  const cp=(t/12)%1;load.position.set(0,cp<.5?lerp(2,9,sm(cp*4)):lerp(9,2,sm((cp-.75)*4)),lerp(-2,15,sm((cp-.25)*4))*(cp<.75?1:1-sm((cp-.75)*4)));
- const ha=t*.12;chop.position.set(600+Math.cos(ha)*330,62,-150+Math.sin(ha)*90);chop.rotation.y=-ha-Math.PI/2;rotor.rotation.y=t*22}
+ helis(t)}
+
+// ---------- station landing, two helicopters, inside the port
+const rod=(x,y,z,w,h,d,c,p)=>box(x,y,z,w,h,d,c,p);
+function man(x,y,z,i,p){cyl(x,y,z,.4,1.5,['#e8442e','#FFC531','#1457D9','#ffffff','#D6336C','#1E8A5A','#f39c12','#8e44ad','#12213d'][i%9],p);mesh(SG,['#6b4226','#8d5a3b','#4a2c17','#a0704a'][i%4],x,y+1.95,z,p).scale.setScalar(.42)}
+function board(t,x,y,z,w,h,c,p,fs){const tex=canvasTex(1024,Math.round(1024*h/w),(g,W,H)=>{g.fillStyle=c;g.fillRect(0,0,W,H);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';const L=t.split('|');L.forEach((s,i)=>{g.font='bold '+(fs||Math.min(H/L.length*.6,80))+'px Arial';g.fillText(s,W/2,H*(i+.5)/L.length,W-40)})});const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,}));m.position.set(x,y,z);(p||S).add(m);const k=m.clone();k.rotation.y=Math.PI;k.position.z-=.06;(p||S).add(k);return m}
+const stn=new THREE.Group();S.add(stn);
+for(const[z,w]of[[-255.9,3],[-268.8,4]]){rod(1004,0,z,132,1.3,w,'#d9d4c7',stn);rod(1004,1.3,z+(z>-260?-1.3:1.8),132,.08,.35,'#FFC531',stn);for(let x=945;x<=1065;x+=15){cyl(x,1.3,z,.25,6,'#5b3f8a',stn);rod(x,7.3,z,12,.35,w+1.6,'#7d55b0',stn)}for(let i=0;i<44;i++)man(943+i*2.8+rnd(),1.3,z+(rnd()-.5)*(w-1.4),i,stn)}
+for(const z of[-253.5,-272]){rod(985,0,z,4,10,2.6,'#c9d0d8',stn);rod(985,8,z,4.4,2.4,3,'#7fc3e8',stn)}rod(985,9.4,-262.7,3.6,.5,20,'#8d939c',stn);for(const q of[-1.7,1.7])rod(985+q,9.9,-262.7,.18,1.4,20,'#ffffff',stn);
+board('IBENO BEACH GRAND STATION',1026,12.6,-254,46,4.6,'#4b2c7a',stn);for(const x of[1006,1046])cyl(x,0,-254,.3,10.4,'#8d939c',stn);
+board('PLATFORM 1',962,6,-255,10,2,'#12213d',stn);board('PLATFORM 2',962,6,-268.4,10,2,'#12213d',stn);
+// helicopters
+function heli(col){const g=new THREE.Group();S.add(g);const e=(x,y,z,sx,sy,sz,c)=>{const m=mesh(SG,c,x,y,z,g);m.scale.set(sx,sy,sz);return m};
+ e(0,2.6,0,5,2.3,2.3,col);e(2.6,2.9,0,2.8,1.8,2.05,'#9fd8ef');rod(-7.4,2.7,0,7.6,.7,.7,col,g);rod(-11,2.7,0,1.3,3.2,.3,'#ffffff',g);rod(-10.4,3,0,1,.2,4,col,g);rod(-.2,1.7,0,6,.6,4.7,'#ffffff',g);
+ for(const q of[-2,2]){rod(.4,0,q,8,.3,.35,'#222',g);for(const x of[-1.8,2.2])rod(x,.2,q*.85,.25,1.4,.25,'#222',g)}
+ cyl(0,4.6,0,.35,1.4,'#222',g);const rt=new THREE.Group();g.add(rt);rt.position.set(0,6,0);rod(0,0,0,17,.14,.75,'#333',rt);rod(0,0,0,.75,.14,17,'#333',rt);
+ const tl=new THREE.Group();g.add(tl);tl.position.set(-11,3.4,.45);rod(0,-1.7,0,.3,3.4,.1,'#222',tl);g.userData={rt,tl};return g}
+const h1=heli('#c0392b'),h2=heli('#1457D9');
+function helis(t){const a=t*.1+1.3;h1.position.set(560+Math.cos(a)*250,36,-30+Math.sin(a)*60);h1.rotation.y=Math.atan2(-Math.cos(a)*60,-Math.sin(a)*250);
+ const k=(t/34)%1;let x=760,y=.8,z=-150,ry=.6;if(k>.3&&k<=.42){y=.8+44*sm((k-.3)/.12)}else if(k>.42&&k<.86){const u=(k-.42)/.44*6.2832;x=760+Math.sin(u)*170;z=-150+(1-Math.cos(u))*55;y=45;ry=Math.atan2(-Math.sin(u)*55,Math.cos(u)*170)}else if(k>=.86){y=.8+44*(1-sm((k-.86)/.14));ry=.6*sm((k-.86)/.14)}h2.position.set(x,y,z);h2.rotation.y=ry;
+ for(const h of[h1,h2]){h.userData.rt.rotation.y=t*21;h.userData.tl.rotation.z=t*29}}
+// inside the port: cruise and ferry terminal hall, shown as a cutaway
+const hall=new THREE.Group();hall.position.set(600,0,2000);S.add(hall);
+{const P=hall,H=(x,y,z,w,h,d,c)=>rod(x,y,z,w,h,d,c,P);
+ H(0,-1,0,116,1,64,'#e9e4da');for(let x=-54;x<58;x+=6)H(x,.02,0,.12,.02,64,'#d4cdbd');
+ const glass=new THREE.MeshLambertMaterial({color:'#bfe6fa',transparent:true,opacity:.28});
+ for(let x=-57;x<=57;x+=9.5){H(x,0,-32,.8,13,.8,'#0A6C8F')}H(0,13,-32,116,1.2,1.4,'#0A6C8F');H(0,6.4,-32,116,.3,.5,'#ffffff');const gw=H(0,0,-32.2,115,13,.15,glass);gw.castShadow=false;
+ for(const x of[-58,58]){H(x,0,-6,.8,8,52,'#dfe8ee');H(x,8,-6,1.2,.6,52,'#0A6C8F')}
+ board('CRUISE AND FERRY TERMINAL  |  PORT OF IBENO (CONCEPT)',0,16.4,-31.5,66,5,'#0A3A5A',P,54);
+ // ticketing
+ for(let i=0;i<4;i++){const x=-50+i*6.4;H(x,0,-18,5.4,2.4,2.2,'#12356b');H(x,2.4,-18,5.6,.25,2.6,'#ffffff');H(x,2.6,-18.4,1.8,1.3,.2,'#222a38');man(x,.4,-20.6,i+2,P);for(let j=0;j<3+i%2;j++){man(x+(rnd()-.5),0,-14.5+j*3,i*3+j,P);H(x+1,0,-14.5+j*3,.8,1.1,.5,['#e8442e','#1457D9','#222a38'][j%3])}}
+ board('TICKETS',-40,7.4,-22,16,2.6,'#1E8A5A',P);
+ // departure lounge
+ for(let r0=0;r0<4;r0++)for(let i=0;i<9;i++){const x=-27+i*2.3,z=-6+r0*6;H(x,0,z,1.9,1,1.6,'#0A6C8F');H(x,1,z+.75,1.9,1.6,.25,'#0A6C8F');if((i*5+r0*3)%3!==0){man(x,.6,z,i+r0,P)}}
+ board('DEPARTURES|10:30  CALABAR  GATE 1|12:00  OIL TERMINALS  GATE 2|14:15  CRUISE  GATE 3',-17,9,-20,22,8,'#12213d',P,62);for(const x of[-27,-7])cyl(x,-0,-20.3,.3,5,'#8d939c',P);
+ // security
+ for(let i=0;i<3;i++){const x=-2.5+i*5;for(const q of[-1.3,1.3])H(x+q,0,-2,.5,4.4,1,'#39424f');H(x,4.4,-2,3.1,.6,1,'#39424f');H(x+2.3,0,-2,1.4,1.5,7,'#8d98a8');H(x+2.3,1.5,-2,1.5,1.3,2.4,'#39424f');man(x,0,1.5,i+4,P);man(x,0,5.5,i+7,P);man(x-1.8,0,-5,8,P)}
+ board('SECURITY',3,7.4,-6,15,2.6,'#C4571A',P);
+ // immigration and customs
+ for(let i=0;i<4;i++){const x=16+i*5;H(x,0,-9,2.6,2.6,4,'#12356b');H(x,2.6,-9,2.8,2.2,.2,glass);man(x,.5,-10.4,8,P);for(let j=0;j<4-i%2;j++)man(x+2.2,0,-7+j*3.2,i*2+j,P)}
+ for(let i=0;i<5;i++){for(let z=-6;z<8;z+=3.4){cyl(13.6+i*5,0,z,.18,1.3,'#FFC531',P)}H(13.6+i*5,1.2,.8,.1,.1,13.6,'#e8442e')}
+ board('IMMIGRATION  AND  CUSTOMS',24,7.4,-13,24,2.6,'#6A2C91',P);
+ // baggage reclaim
+ H(43,0,2,9,1,26,'#565c66');H(43,1,2,5,.4,21,'#c9ced6');for(let i=0;i<22;i++){const side=i<11?-3.6:3.6,z=-9+(i%11)*2.2;H(43+side,1.05,z,1.3,.8+((i*7)%3)*.25,1.5,['#e8442e','#1457D9','#1E8A5A','#FFC531','#222a38','#D6336C'][i%6])}
+ for(let i=0;i<20;i++){const l=i%2,z=-10+i*1.3;man(43+(l?-7:7)+(rnd()-.5)*1.6,0,z,i,P)}
+ board('BAGGAGE  RECLAIM',43,7.4,-14,19,2.6,'#0A6C8F',P);
+ // shop and cafe
+ H(-44,0,9,14,1.6,3,'#8a5a2b');H(-44,1.6,9,14.4,.25,3.4,'#ffffff');for(let i=0;i<3;i++){cyl(-49+i*5,0,18,1.3,1.4,'#ffffff',P);man(-50.8+i*5,0,18,i,P);man(-47.2+i*5,0,18,i+5,P)}man(-44,0,6.5,2,P);
+ board('CAFE  AND  DUTY  FREE',-44,5.6,8,16,2.4,'#B23A48',P);
+ for(const x of[-32,11,34]){H(x,0,19,3,1.2,3,'#c9b48a');mesh(SG,'#3d8f45',x,3,19,P).scale.set(2,2.2,2)}
+ for(let i=0;i<46;i++){const x=-52+rnd()*104,z=13+rnd()*16;man(x,0,z,i,P);if(i%3===0)H(x+.9,0,z,.8,1.1,.5,['#e8442e','#1457D9','#222a38'][i%3])}
+ // outside: quay, sea, gangway and the ship at the berth
+ H(0,-1.2,-36,116,1.2,8,'#aab0b9');for(let x=-52;x<=52;x+=8)cyl(x,0,-39,.5,1,'#222a38',P);H(0,-2.6,-82,260,1,84,'#2296cc');H(20,0,-42,4,5,20,'#dfe8ee');H(20,5,-42,4.6,.4,20,'#0A6C8F');
+}
+{const sh=boat(96,15,'#12356b','#e8442e','ship');S.remove(sh);hall.add(sh);sh.position.set(2,-1.6,-57);sh.userData.wake.visible=false}
 // ---------- setback lines and labels
 const lines=new THREE.Group();S.add(lines);for(const[z,c]of[[0,'#1457D9'],[20,'#e8442e'],[50,'#FF9D00']]){const o=box(600,.6,-z,1360,.25,.8,c,lines);o.castShadow=false}
 const labels=[];function lab(html,p,cls,fn,d,i){const e=document.createElement('div');e.className='lb '+cls;e.innerHTML=html;e.onclick=fn;e.style.display='none';document.body.appendChild(e);labels.push({e,p,cls,d,i})}
@@ -201,39 +259,50 @@ const info=document.getElementById('info');function show(h){info.innerHTML='<but
 const dist=id=>D.find(d=>d[0]===id);const short=n=>n.replace('Phase 1 ','').replace(/ \((5-star|4-star|3-star|proposed|optional, later|solar and hybrid)[^)]*\)/,'').replace('New Ibeno Homes: ','Homes: ');
 function showB(i){const b=B[i];show('<h3>'+(i+1)+'. '+b.name+'</h3><p>'+b.desc+'</p><ul><li>District: '+dist(b.d)[1]+'</li>'+(b.keys?'<li>Capacity: '+b.keys+'</li>':'')+(b.h?'<li>Concept height: about '+b.h+' m</li>':'')+'<li>'+b.phase+'</li></ul>')}
 function showD(id){const d=dist(id);show('<h3>'+d[1]+'</h3><p>'+d[5]+'</p><ul>'+d[6].map(x=>'<li>'+x+'</li>').join('')+'</ul>')}
-B.forEach((b,i)=>lab('<i>'+(i+1)+'</i>'+short(b.name),new THREE.Vector3(b.x,(b.kind==='marina'?6:Math.max(5,b.h*.64))+5,b.kind==='resort'?52-112:-b.z),'',()=>showB(i),b.d,i));
+B.forEach((b,i)=>lab('<i>'+(i+1)+'</i>',new THREE.Vector3(b.x,(b.kind==='marina'?6:Math.max(5,b.h*.64))+5,b.kind==='resort'?52-112:-b.z),'',()=>showB(i),b.d,i));
 labels.forEach((l,i)=>{const b=B[i];if(['resort','mall','hall','terminal'].includes(b.kind))l.p.z=-56});
-const DZ={H:135,V:170,O:165,T:185};D.forEach(d=>lab(d[1].replace(' (proposed)',''),new THREE.Vector3((d[2]+d[3])/2,24,-(DZ[d[0]]||50)),'d',()=>go(d[0]),d[0]));
+const DZ={H:135,V:170,O:165,T:185};D.forEach((d,n)=>lab('<i>'+(n+1)+'</i>',new THREE.Vector3((d[2]+d[3])/2,24,-(DZ[d[0]]||50)),'d',()=>go(d[0]),d[0]));
 [['200 m: no-build line',20],['500 m line',50],['High tide line',0]].forEach(([t,z])=>lab(t,new THREE.Vector3(100,2,-z),'l',null,'l'+z));
 [['Coastal Boulevard',470,23.8],['Ibeno Central Avenue',560,85],['Beach boardwalk',620,17],['Road to Eket and Uyo',590,300],['Proposed rail line',760,262],['Passenger ship lane',1180,-150],['Sea approach (south)',600,-120]].forEach(([t,x,z])=>lab(t,new THREE.Vector3(x,3,-z),'t',null,'t'));
 // ---------- camera
+[['Tickets',-40,-18],['Departure lounge',-17,4],['Security',3,-2],['Immigration and customs',24,-9],['Baggage reclaim',43,2],['Cafe and duty free',-44,9],['Ship at the berth',2,-52]].forEach(([t,x,z])=>lab(t,new THREE.Vector3(600+x,4.6,2000+z),'t',null,'q'));
 const T=new THREE.Vector3();let az=0,el=.6,r=600,view='all',showL=true,playing=!CLEAN,now=12,only=null;
-function cam(){C.position.set(T.x+r*Math.cos(el)*Math.sin(az),T.y+r*Math.sin(el),T.z+r*Math.cos(el)*Math.cos(az));C.lookAt(T);const q=Math.max(90,Math.min(760,r*.75));sun.target.position.copy(T);sun.position.set(T.x+q*.7,q*1.1,T.z+q*.8);Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:1,far:q*4});sun.shadow.camera.updateProjectionMatrix();S.fog.near=r+500;S.fog.far=r+2800}
+function cam(){C.position.set(T.x+r*Math.cos(el)*Math.sin(az),T.y+r*Math.sin(el),T.z+r*Math.cos(el)*Math.cos(az));C.lookAt(T);const q=Math.max(90,Math.min(760,r*.75));sun.target.position.copy(T);sun.position.set(T.x+q*.7,q*1.1,T.z+q*.8);Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:1,far:q*4});sun.shadow.camera.updateProjectionMatrix();S.fog.near=r+(T.z>1500?90:500);S.fog.far=r+(T.z>1500?330:2800)}
 function drawLabels(){const used=[],W=innerWidth,H=innerHeight;const order=labels.slice().sort((a,b)=>C.position.distanceTo(a.p)-C.position.distanceTo(b.p));
- for(const l of order){const p=l.p.clone().project(C);let vis=showL&&p.z<1&&Math.abs(p.x)<.97&&p.y<(CLEAN?.9:.68)&&p.y>-.97;
-  if(l.cls==='')vis=vis&&(only?only.includes(l.i):(view!=='all'?l.d===view:r<330));
-  else if(l.cls==='d')vis=vis&&!only&&view==='all'&&r>=330;else if(l.cls==='l')vis=vis&&lines.visible&&!only;else if(l.cls==='t')vis=vis&&!only&&r<900&&C.position.distanceTo(l.p)<r*1.5;
+ for(const l of order){const p=l.p.clone().project(C);let vis=showL&&!tourOn&&p.z<1&&Math.abs(p.x)<.97&&p.y<(CLEAN?.9:.68)&&p.y>-.97;
+  if(T.z>1500&&l.d!=='q')vis=false;else if(l.cls==='')vis=vis&&(only?only.includes(l.i):(view!=='all'?l.d===view:r<330));
+  else if(l.cls==='d')vis=vis&&!only&&view==='all'&&r>=330;else if(l.cls==='l')vis=vis&&lines.visible&&!only;else if(l.d==='q')vis=vis&&T.z>1500;else if(l.cls==='t')vis=vis&&!only&&r<900&&C.position.distanceTo(l.p)<r*1.5;
   if(!vis){l.e.style.display='none';continue}const x=(p.x+1)/2*W;let y=(1-p.y)/2*H;l.e.style.display='';const w=l.e.offsetWidth,h=l.e.offsetHeight;let n=0;while(n<9&&used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2+2&&Math.abs(u[1]-y)<h+1)){y-=h+2;n++}if(n>=9){l.e.style.display='none';continue}l.e.style.left=x+'px';l.e.style.top=y+'px';used.push([x,y,w])}}
 function draw(){R.render(S,C);drawLabels()}
-function frame(){step(now);draw()}
+function frame(){step(now);if(tourOn)tourCam();else if(view==='choppers'){T.copy(h2.position);cam()}draw()}
+// live tour: close views where the movement is easy to see
+const TOUR=[['People on the beach',[318,2,-4],52,.25,.34],['Cars on the Coastal Boulevard',[470,2,-24],62,1.35,.28],['Ships and yachts at the port',[960,4,20],150,.45,.34],['Train at Ibeno Beach Grand Station',[990,4,-262],90,2.6,.28],['Helicopters in the air',null,55,-.7,.2],['Inside the port terminal',[612,3,1998],62,.1,.5]];
+let tourOn=false,tourT=0;const cap=document.createElement('div');cap.id='cap';document.body.appendChild(cap);
+function tourCam(){const k=Math.floor(tourT/8)%TOUR.length,v=TOUR[k];cap.textContent='\u25cf LIVE  '+v[0];if(v[1])T.set(...v[1]);else T.copy(h2.position);r=v[2]*Math.max(1,1.15/C.aspect);az=v[3]+((tourT%8)-4)*.025;el=v[4];cam()}
+function live(on){tourOn=on;cap.style.display=on?'block':'none';document.getElementById('lv').classList.toggle('on',on);if(on){tourT=0;playing=true;view='all';only=null;info.hidden=true}}
 function redraw(){if(!playing)frame()}
-let last=0;function loop(ms){const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;if(playing){now+=dt;frame()}requestAnimationFrame(loop)}
+let last=0;function loop(ms){const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;if(playing){now+=dt;tourT+=dt;frame()}requestAnimationFrame(loop)}
 const ZC={H:134,V:165,O:165,T:180};
-function go(id){view=id;only=null;const port=C.aspect<1;if(id==='all'){T.set(600,0,-95);r=port?820:960*Math.max(1,1.8/C.aspect);el=port?.62:.66;az=port?-1.33:0;info.hidden=true}else{const d=dist(id),w=d[3]-d[2];T.set((d[2]+d[3])/2,0,-(ZC[id]||48));r=Math.max(170,w*1.25)*Math.max(1,1.25/C.aspect);el=ZC[id]?.78:.52;az=ZC[id]?-.2:-.22;if(!CLEAN)showD(id)}cam();redraw();document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x.dataset.v===id))}
-const V=document.getElementById('views');[['all','Whole city']].concat(D.map(d=>[d[0],d[1].replace(' (proposed)','')])).forEach(([v,t])=>{const e=document.createElement('button');e.textContent=t;e.dataset.v=v;e.onclick=()=>go(v);V.appendChild(e)});
-const TG=document.getElementById('tog');const btn=(t,on,f)=>{const e=document.createElement('button');e.textContent=t;let v=on;e.className=v?'on':'';e.onclick=()=>{v=!v;e.classList.toggle('on',v);f(v);redraw()};TG.appendChild(e)};
+const PL={inside:[600,3,2000,100,0,.6],station:[1006,4,-258,105,.3,.32],choppers:[760,14,-140,62,-.6,.22]};
+function go(id){if(typeof live==='function'&&tourOn)live(false);view=id;only=null;const port=C.aspect<1;if(PL[id]){const v=PL[id];T.set(v[0],v[1],v[2]);r=v[3]*Math.max(1,1.5/C.aspect);az=v[4];el=v[5];info.hidden=true}else if(id==='all'){T.set(600,0,-95);r=port?820:960*Math.max(1,1.8/C.aspect);el=port?.62:.66;az=port?-1.33:0;info.hidden=true}else{const d=dist(id),w=d[3]-d[2];T.set((d[2]+d[3])/2,0,-(ZC[id]||48));r=Math.max(170,w*1.25)*Math.max(1,1.25/C.aspect);el=ZC[id]?.78:.52;az=ZC[id]?-.2:-.22;if(!CLEAN)showD(id)}cam();side();redraw()}
+const SD=document.getElementById('side'),SL=document.getElementById('slist');
+function item(n,t,f,on,c){const e=document.createElement('button');e.className='it'+(on?' on':'');e.innerHTML=(n?'<i style="background:'+(c||'#FFC531')+'">'+n+'</i>':'<i class="x">\u25b8</i>')+'<span>'+t+'</span>';e.onclick=()=>{f();if(innerWidth<600&&n&&view!=='all')SD.classList.remove('open')};SL.appendChild(e)}
+function side(){SL.innerHTML='';const head=t=>{const h=document.createElement('h4');h.textContent=t;SL.appendChild(h)};
+ item('','Watch it live',()=>{live(true);SD.classList.remove('open')},false);item('','Inside the port',()=>go('inside'),view==='inside');item('','Train station',()=>go('station'),view==='station');item('','Helicopters',()=>go('choppers'),view==='choppers');item('','Whole city',()=>go('all'),view==='all');
+ const d=D.find(x=>x[0]===view);if(d){head(d[1].replace(' (proposed)',''));B.forEach((b,i)=>{if(b.d===view)item(i+1,short(b.name),()=>showB(i),false)})}else{head('Districts');D.forEach((x,i)=>item(i+1,x[1].replace(' (proposed)',''),()=>go(x[0]),false))}}
+const TG=document.getElementById('tog');{const e=document.createElement('button');e.id='lv';e.textContent='\u25cf Watch live';e.onclick=()=>{live(!tourOn);redraw()};TG.appendChild(e)}const btn=(t,on,f)=>{const e=document.createElement('button');e.textContent=t;let v=on;e.className=v?'on':'';e.onclick=()=>{v=!v;e.classList.toggle('on',v);f(v);redraw()};TG.appendChild(e)};
 btn('\u25b6 Live movement',playing,v=>playing=v);btn('Labels',true,v=>showL=v);btn('Sunset',false,v=>light(v));btn('Law lines',true,v=>lines.visible=v);btn('Boardwalk',true,v=>stilt.visible=v);btn('Rail',true,v=>rail.visible=tr.visible=tr2.visible=v);btn('Fly tour',false,v=>tour=v);
 let tour=false;setInterval(()=>{if(tour){az+=.004;T.x=600+Math.sin(az*.9)*420;r=330;el=.5;view='all';cam();redraw()}},33);
 function light(s){S.background.set(s?'#f6b27a':'#bfe3f5');S.fog.color.set(s?'#f3bd92':'#cfeaf8');sun.color.set(s?'#ffa45c':'#fff1d6');sun.intensity=s?1.25:.98;hemi.intensity=s?.92:1.0;hemi.color.set(s?'#ffd9c2':'#ffffff');sea.material.color.set(s?'#4a8ab8':'#2296cc')}
 const el_=R.domElement,pt=new Map();let moved=0,pd=0,pan=false;
 el_.addEventListener('contextmenu',e=>e.preventDefault());
-el_.addEventListener('pointerdown',e=>{el_.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);moved=0;pan=e.button===2||e.shiftKey;pd=0;tour=false});
+el_.addEventListener('pointerdown',e=>{if(tourOn)live(false);el_.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);moved=0;pan=e.button===2||e.shiftKey;pd=0;tour=false});
 el_.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pt.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
  const mv=(a,b)=>{const k=r*.0013;T.x+=(-a*Math.cos(az)-b*Math.sin(az))*k;T.z+=(a*Math.sin(az)-b*Math.cos(az))*k};
  if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)r=Math.min(2600,Math.max(50,r*pd/d));pd=d;mv(dx/2,dy/2)}else if(pan)mv(dx,dy);else{az-=dx*.005;el=Math.min(1.5,Math.max(.08,el+dy*.004))}cam();redraw()});
 const up=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&moved<6){const ray=new THREE.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/innerHeight)*2+1},C);const h=ray.intersectObjects(pick,false)[0];if(h)showB(h.object.userData.i)}};el_.addEventListener('pointerup',up);el_.addEventListener('pointercancel',up);
 el_.addEventListener('wheel',e=>{e.preventDefault();r=Math.min(2600,Math.max(50,r*(1+e.deltaY*.001)));cam();redraw()},{passive:false});
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();cam();redraw()});
-window.shot=o=>{go(o.view||'all');if(o.t!==undefined)now=o.t;only=o.only||null;if(o.T)T.set(o.T[0],o.T[1]||0,-o.T[2]);if(o.r)r=o.r;if(o.az!==undefined)az=o.az;if(o.el!==undefined)el=o.el;light(!!o.sunset);lines.visible=!!o.lines;showL=o.labels!==false;cam();frame();return true};
-go(Q.get('view')||'all');frame();window.ready=1;if(!CLEAN)requestAnimationFrame(loop);
+window.shot=o=>{go(o.view||'all');if(o.t!==undefined)now=o.t;only=o.only||null;if(o.T)T.set(o.T[0],o.T[1]||0,-o.T[2]);if(o.r)r=o.r;if(o.az!==undefined)az=o.az;if(o.el!==undefined)el=o.el;light(!!o.sunset);lines.visible=!!o.lines;showL=o.labels!==false;step(now);if(o.follow){const h=o.follow==='h1'?h1:h2;T.copy(h.position)}cam();frame();return true};
+go(Q.get('view')||'all');if(!CLEAN&&!Q.get('view'))live(true);frame();window.ready=1;if(!CLEAN)requestAnimationFrame(loop);
 </script></body></html>

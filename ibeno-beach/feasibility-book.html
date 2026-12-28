@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><link rel="stylesheet" href="../gate.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Feasibility, Law and Delivery - Ibeno Beach flipbook</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#0F1E2E;font-family:Arial,Helvetica,sans-serif;color:#fff;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}header{padding:12px 18px}header a{color:#FFC531;font-size:14px}h1{font-size:17px;margin:6px 0 0}
-#wrap{flex:1;display:flex;justify-content:center;align-items:center;padding:6px}#box{width:min(96vw,calc((100vh - 190px)*1.41),1300px)}
+#wrap{flex:1;display:flex;justify-content:center;align-items:center;padding:6px}#box{width:min(99vw,calc((100vh - 120px)*1.41),2200px)}
 .ctrl{display:flex;justify-content:center;gap:8px;padding:10px 10px 74px;flex-wrap:wrap;align-items:center}.ctrl button{font:bold 14px Arial;padding:9px 13px;border:0;border-radius:6px;background:#FFC531;color:#0F1E2E;cursor:pointer}
-#lockbtn{display:none}@media(max-width:700px){#box{width:96vw}}</style></head><body>
+#lockbtn{display:none}@media(max-width:700px){#box{width:99vw}header{padding:8px 12px}}</style></head><body>
 <header><a href="index.html">&larr; Back to Ibeno Beach</a><h1>Feasibility, Law and Delivery</h1></header><div id="wrap"><div id="box"><div id="book"></div></div></div>
 <div class="ctrl"><button id="unl">&#128274; Unlock all pages</button><button id="prev">&larr; Back</button><span id="count" aria-live="polite"></span><button id="next">Next &rarr;</button></div>
 <script src="../akwacross-airport/page-flip.js"></script><script src="feasibility-book-pages.js"></script><script src="../akwacross-airport/unlock-pages.js"></script><script src="../akwacross-airport/gate.js"></script>
-<script>const flip=new St.PageFlip(document.getElementById('book'),{width:560,height:792,size:'stretch',minWidth:280,maxWidth:640,minHeight:396,maxHeight:905,showCover:true,usePortrait:true,flippingTime:700,maxShadowOpacity:.4,mobileScrollSupport:false});
+<script>const flip=new St.PageFlip(document.getElementById('book'),{width:560,height:792,size:'stretch',minWidth:280,maxWidth:1100,minHeight:396,maxHeight:1556,showCover:true,usePortrait:true,flippingTime:700,maxShadowOpacity:.4,mobileScrollSupport:false});
 const upd=()=>{document.getElementById('count').textContent='Page '+(flip.getCurrentPageIndex()+1)+' of '+TOTAL};flip.loadFromImages(PAGES);flip.on('flip',e=>{upd();if(!done&&e.data>=3)askCode()});upd();
 let done=false;async function full(c){if(done||!c)return;try{const r=await openLocked(c);done=true;PAGES.splice(PAGES.length-1,1,...r);flip.updateFromImages(PAGES);flip.turnToPage(3);upd();document.getElementById('unl').hidden=true}catch(e){}}
 document.addEventListener('akwa-open',e=>full(e.detail));setTimeout(()=>full(savedCode()),300);
 document.getElementById('unl').onclick=()=>savedCode()?full(savedCode()):askCode();document.getElementById('prev').onclick=()=>flip.flipPrev();document.getElementById('next').onclick=()=>flip.flipNext();
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});</script></body></html>
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});</script><script src="../reader.js" data-pdf="download/Ibeno_Beach_feasibility-book.pdf"></script></body></html>
