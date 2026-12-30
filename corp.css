@@ -181,3 +181,16 @@ nav.main .btn{background:linear-gradient(135deg,#5E6B0A,#2B2B05)}
 .phero .btn{background:var(--gold);color:#1d1d03}
 .cta{background:linear-gradient(120deg,#2B2B05,#5E6B0A)}
 .tag-s{background:#efe9fb;color:#4a3480}
+
+/* Hero balance: smaller scene on the right, calmer text column on the left */
+@media(min-width:1025px){
+ .hero .hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
+ .hero .hero-grid>div:last-child{max-width:520px;width:100%;justify-self:center}
+ .hero .stage{aspect-ratio:1/.82}
+ .hero h1,.hero h2.big{max-width:15ch;font-size:clamp(2rem,3.5vw,3.1rem);line-height:1.08}
+ .hero .lead{font-size:1.15rem;max-width:30em;margin-bottom:26px}
+ .hero .btns{margin-bottom:0}
+ .hstats{margin-top:28px;max-width:560px}
+}
+@media(max-width:1024px){.hero .hero-grid>div:last-child{max-width:460px;margin:0 auto;width:100%}}
+@media(max-width:760px){.hero .hero-grid>div:last-child{max-width:340px}.hero .stage{aspect-ratio:1/.85}}
