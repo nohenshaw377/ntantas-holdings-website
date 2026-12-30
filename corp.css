@@ -234,16 +234,23 @@ nav.main .btn{background:linear-gradient(135deg,#5E6B0A,#2B2B05)}
 .cta .btn{background:#2B2B05;color:#fff}.cta .btn.ghost{background:#fff;color:#2B2B05;border:1.5px solid #2B2B05}
 @media(max-width:760px){.hero .slide{background:linear-gradient(180deg,#fff 0%,#fff 30%,var(--t) 100%)}}
 
-/* Client-project promos (Akwacross, Ibeno): blended into the light olive and gold palette */
-section.akx,section#ibeno-promo{background:linear-gradient(180deg,#FBFAF0 0%,#F1F0D6 100%);color:#2B2B05;padding:56px 0;border-top:1px solid #E4E3BE;border-bottom:1px solid #E4E3BE}
-section#ibeno-promo{background:linear-gradient(180deg,#F1F0D6 0%,#FBFAF0 100%)}
-section.akx h2,section#ibeno-promo h2{color:#2B2B05}
-section.akx p,section#ibeno-promo p{color:#4D4D06}
-section.akx .tag2,section#ibeno-promo .tag2{background:#E3C547;color:#2B2B05}
-section.akx a.c,section#ibeno-promo a.c{background:#fff;color:#2B2B05;border:1px solid #E4E3BE;box-shadow:0 6px 18px rgba(77,77,6,.08)}
-section.akx a.c:hover,section.akx a.c:focus-visible,section#ibeno-promo a.c:hover,section#ibeno-promo a.c:focus-visible{transform:translateY(-3px);border-color:#A8A83A;box-shadow:0 14px 28px rgba(77,77,6,.16)}
-section#ibeno-promo a.c{transition:transform .2s,box-shadow .2s}
-section.akx a.c span,section#ibeno-promo a.c span{color:#5c5c1c}
-section.akx a.c em{color:#808000}
-section.akx .fineline,section#ibeno-promo .fineline{color:#6b6b2a;opacity:1}
-.akx-float{background:#E3C547;color:#2B2B05;box-shadow:0 8px 22px rgba(43,43,5,.28)}
+/* Slides: richer blend of each division colour with white, tied to the Ntantas olive and gold brand */
+.hero .slide{
+ background:
+  radial-gradient(520px 360px at 8% 100%,rgba(227,197,71,.30) 0,transparent 70%),
+  radial-gradient(640px 440px at 80% 42%,var(--t2,#fff) 0,transparent 68%),
+  radial-gradient(420px 300px at 100% 0,var(--hl2,var(--t)) 0,transparent 70%),
+  linear-gradient(100deg,#fff 0%,#FDFCF4 30%,var(--t) 100%);
+ position:relative}
+.hero .slide::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#808000 0,#E3C547 35%,var(--a) 100%)}
+.hero .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--a),#E3C547 65%,#808000 100%);opacity:.8}
+.hero .slide.k-group{--t:#E1E8A8;--t2:#F1F6CF;--hl2:#F3E39A;--a:#5E6B0A}
+.hero .slide.k-cbs{--t:#A9DDE9;--t2:#DDF3F8;--hl2:#F3E39A;--a:#0b6a80}
+.hero .slide.k-eds{--t:#F8C99B;--t2:#FFEBD6;--hl2:#F3E39A;--a:#b4540f}
+.hero .slide.k-hotel{--t:#A5DBEE;--t2:#DDF2FA;--hl2:#F3E39A;--a:#0b6f93}
+.hero .slide.k-tls{--t:#B3CBF4;--t2:#DEE9FC;--hl2:#F3E39A;--a:#1f56b5}
+.hero .slide.k-globe{--t:#A6E3D2;--t2:#DBF5EC;--hl2:#F3E39A;--a:#0e7a68}
+.hero .slide.k-people{--t:#D2E48F;--t2:#E9F3C2;--hl2:#F3E39A;--a:#6b8a0f}
+.hero .eyebrow::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#E3C547;box-shadow:0 0 0 3px rgba(128,128,0,.25);margin-right:8px;vertical-align:1px}
+.hstats b{color:var(--a)}
+.hero .dots button[aria-current=true]{border-top-color:var(--a)}
