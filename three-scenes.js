@@ -82,6 +82,19 @@ const build={
   const air=new T.Group();put(air,plane(),0,0,0,0,.7);const fly=new T.Group();fly.add(air);g.add(fly);air.position.set(0,1.75,2.2);
   return t=>{s.position.y=Math.sin(t*1.3)*.02;hook.position.y=.9+Math.sin(t*.7)*.25;fly.rotation.y=t*.3;
    rail.position.x=((t*.3+1.2)%5)-2.4;v.forEach((m,i)=>{const q=((t*(i<2?.45:.55)+i*1.7)%4.2)-2.1;m.position.x=i<2?q:-q})}},
+ hotel(g){const water=add(g,new T.CircleGeometry(2.93,64,Math.PI,Math.PI),C.glass,0,.012,0);water.rotation.x=-Math.PI/2;water.castShadow=false;
+  box(g,5.6,.05,.55,C.grey,0,0,-.1);
+  /* podium and lobby */box(g,2.9,.5,1.05,C.pale,.1,0,-.85);box(g,2.5,.3,.04,C.glass,.1,.08,-.31);box(g,3.0,.06,1.15,C.deep,.1,.5,-.85);
+  /* guest tower */box(g,1.15,2.05,.72,C.white,-.55,.56,-1.15);windows(g,1.15,1.95,.72,-.55,.56,-1.15);box(g,1.22,.07,.8,C.deep,-.55,2.61,-1.15);
+  box(g,.4,.22,.3,C.mid,-.75,2.68,-1.1);cyl(g,.03,.3,C.black,-.3,2.68,-1.1,8);
+  /* garden wing */box(g,1.1,1.25,.55,C.white,1.4,.56,-1.0);windows(g,1.1,1.15,.55,1.4,.56,-1.0);
+  /* rooftop pool on podium */box(g,.95,.03,.42,C.glass,.75,.56,-.55);[.35,.6,.85,1.1].forEach(x=>box(g,.12,.03,.05,C.white,x+.0,.56,-.2));
+  /* promenade, pier and boats */box(g,.34,.05,1.7,C.black,-1.5,.0,1.15);box(g,.9,.04,.3,C.black,-1.5,.0,2.05);
+  const boats=[[.4,1.5,C.deep],[1.3,2.0,C.mid],[-.2,2.2,C.light]].map(([x,z,c])=>{const b=new T.Group();box(b,.34,.07,.12,C.white,0,0,0);box(b,.12,.08,.1,c,.05,.07,0);cyl(b,.012,.22,C.black,-.06,.07,0,6);box(b,.12,.14,.01,c,-.06,.13,.0);b.position.set(x,.03,z);g.add(b);return b});
+  [[-1.9,.0,C.mid],[-.9,.2,C.black],[.6,.15,C.deep],[1.8,.18,C.light],[.2,-.32,C.mid],[1.0,.1,C.black]].forEach(([x,z,c],i)=>person(g,x,z,c,i*1.7,{bag:i%3==1?C.pale:0}));
+  person(g,-1.5,1.7,C.deep,0,{hat:C.pale});
+  put(g,car(C.deep),2.2,0,.15,Math.PI/2,1.2);tree(g,-2.2,-.4,1.1);tree(g,2.3,-.45,1.1);tree(g,-1.15,-.5,.9);tree(g,1.55,-.45,.9);tree(g,2.6,-1.3,1);tree(g,-2.5,-1.4,1.2);
+  return t=>boats.forEach((b,i)=>{b.position.x=((t*(.12+i*.04)+i*1.6)%5.2)-2.6;b.position.y=.03+Math.sin(t*2+i)*.008;b.rotation.y=0})},
  people(g){cyl(g,.9,.1,C.deep,0,0,0,48);cyl(g,.62,.1,C.mid,0,.1,0,48);const cols=[PAL.cbs.mid,PAL.eds.mid,PAL.pam.mid,PAL.tls.light,PAL.olive.mid,PAL.eds.light,PAL.cbs.light];
   [[.34,3,.2],[1.45,10,0],[2.1,16,0],[2.65,11,0]].forEach(([r,n,y],k)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+k*.37;const p=person(g,Math.sin(a)*r,Math.cos(a)*r,cols[(i+k*2)%7],k%2?a+Math.PI:a,{y,bag:i%5===2?C.pale:0,board:i%7===3,hat:i%6===4?C.pale:0});p.scale.setScalar(k?1:1.15)}});
   const orbit=[0,1,2,3,4].map(i=>add(g,new T.OctahedronGeometry(.13),[PAL.cbs.mid,PAL.eds.mid,PAL.pam.mid,PAL.tls.light,PAL.olive.mid][i],0,0,0));
@@ -140,9 +153,9 @@ function campus(el){
  el.parentElement.querySelector('[data-spin]')?.addEventListener('click',e=>{o.spin=o.spin?0:.07;o.target=null;e.target.textContent=o.spin?'Pause rotation':'Rotate model'});
  window.campus=o;
 }
-const VIEW={cbs:[[0,5.6,8.6],.55],eds:[[0,5.6,8.6],.35],pam:[[0,5.6,8.8],.6],tls:[[0,7.6,8.6],.3],people:[[0,5.8,8.4],.25]};
+const VIEW={hotel:[[0,5.4,8.8],.7],cbs:[[0,5.6,8.6],.55],eds:[[0,5.6,8.6],.35],pam:[[0,5.6,8.8],.6],tls:[[0,7.6,8.6],.3],people:[[0,5.8,8.4],.25]};
 function single(el){const k=el.dataset.model,v=VIEW[k],o=stage(el,{fov:34,cam:v[0],look:v[1],spin:0});if(!o)return;
- cyl(o.root,3,.16,C.white,0,-.16,0,6).rotation.y=Math.PI/6;pc=0;use(k);const f=build[k](o.root);use();
+ cyl(o.root,3,.16,C.white,0,-.16,0,6).rotation.y=Math.PI/6;pc=0;use(k==='hotel'?'pam':k);const f=build[k](o.root);use();
  /* gentle sway keeps the front of each scene in view */
  let base=0;o.tick=t=>{f&&f(t);if(!o.drag&&!o.turned)o.root.rotation.y=Math.sin(t*.18)*.45};el.addEventListener('pointerdown',()=>o.turned=true)}
 function mode(el){const o=stage(el,{fov:26,cam:[1.4,1.5,3.8],look:.2,spin:.5});if(!o)return;use('tls');const m=MODE[el.dataset.mode](),n=el.dataset.mode;use();
@@ -165,6 +178,7 @@ function globe(el){
  btns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.region;o.sel=i;btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.region===b.dataset.region));
   let t=-P[i][1]*Math.PI/180;while(t-g.rotation.y>Math.PI)t-=2*Math.PI;while(t-g.rotation.y<-Math.PI)t+=2*Math.PI;o.spin=0;if(still){g.rotation.y=t;marks[i].scale.setScalar(1.9);o.draw()}else o.target=t}));
 }
+window.NTX={T,C,PAL,use,build,stage,cyl,box,add,put,person,tree,VIEW,still,reset:()=>{pc=0}};
 const boot={campus,model:single,mode,globe};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);boot[e.target.dataset.scene](e.target)}}),{rootMargin:'200px'});
 document.querySelectorAll('[data-scene]').forEach(el=>io.observe(el));
