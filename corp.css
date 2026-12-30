@@ -233,3 +233,17 @@ nav.main .btn{background:linear-gradient(135deg,#5E6B0A,#2B2B05)}
 .cta h2,.cta p{color:#14160a}
 .cta .btn{background:#2B2B05;color:#fff}.cta .btn.ghost{background:#fff;color:#2B2B05;border:1.5px solid #2B2B05}
 @media(max-width:760px){.hero .slide{background:linear-gradient(180deg,#fff 0%,#fff 30%,var(--t) 100%)}}
+
+/* Client-project promos (Akwacross, Ibeno): blended into the light olive and gold palette */
+section.akx,section#ibeno-promo{background:linear-gradient(180deg,#FBFAF0 0%,#F1F0D6 100%);color:#2B2B05;padding:56px 0;border-top:1px solid #E4E3BE;border-bottom:1px solid #E4E3BE}
+section#ibeno-promo{background:linear-gradient(180deg,#F1F0D6 0%,#FBFAF0 100%)}
+section.akx h2,section#ibeno-promo h2{color:#2B2B05}
+section.akx p,section#ibeno-promo p{color:#4D4D06}
+section.akx .tag2,section#ibeno-promo .tag2{background:#E3C547;color:#2B2B05}
+section.akx a.c,section#ibeno-promo a.c{background:#fff;color:#2B2B05;border:1px solid #E4E3BE;box-shadow:0 6px 18px rgba(77,77,6,.08)}
+section.akx a.c:hover,section.akx a.c:focus-visible,section#ibeno-promo a.c:hover,section#ibeno-promo a.c:focus-visible{transform:translateY(-3px);border-color:#A8A83A;box-shadow:0 14px 28px rgba(77,77,6,.16)}
+section#ibeno-promo a.c{transition:transform .2s,box-shadow .2s}
+section.akx a.c span,section#ibeno-promo a.c span{color:#5c5c1c}
+section.akx a.c em{color:#808000}
+section.akx .fineline,section#ibeno-promo .fineline{color:#6b6b2a;opacity:1}
+.akx-float{background:#E3C547;color:#2B2B05;box-shadow:0 8px 22px rgba(43,43,5,.28)}
