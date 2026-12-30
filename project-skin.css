@@ -1,0 +1,31 @@
+/* Shared skin for the Akwacross Airport and Ibeno Beach project sites: matches the main Ntantas Holdings website */
+@font-face{font-family:Manrope;src:url(manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ol:#5E6B0A;--ol2:#808000;--ol-d:#2B2B05;--gold:#E3C547;--gold2:#F3E39A;--ivory:#F8F7EC;--line:#E4E3BE}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;color:#1d1f0a}
+h1,h2,h3,.t,.hh{font-family:"Schibsted Grotesk",Manrope,system-ui,sans-serif!important;letter-spacing:-.01em}
+a{color:var(--ol)}
+.notice{background:linear-gradient(90deg,var(--ivory),#F1F0D6)!important;color:var(--ol-d)!important;border-bottom:1px solid var(--line)}
+.notice a{color:var(--ol)!important;font-weight:700}
+header{border-bottom:3px solid var(--gold)!important;box-shadow:0 6px 20px rgba(43,43,5,.06)}
+.brand span{border-left-color:var(--gold)!important;font-family:"Schibsted Grotesk",Manrope,sans-serif}
+nav a:hover,nav a[aria-current]{background:var(--ol)!important;color:#fff!important}
+button.on,.btn.solid{background:var(--ol)!important;border-color:var(--ol)!important;color:#fff!important}
+.btn,button{border-radius:8px}
+.btn.hot{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--ol-d)!important}
+.card{border-top-color:var(--gold)!important;border-radius:14px}
+.kick,.kicker{color:var(--ol2)!important}
+section.alt{background:var(--ivory)!important}
+:focus-visible{outline-color:var(--gold)!important}
+.pfoot{margin-top:40px;background:#EFEFEC;border-top:3px solid var(--ol2);color:#2B2B05;font:14px/1.6 Manrope,system-ui,sans-serif;padding:34px 20px 90px}
+.pfoot .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.3fr 2fr;gap:28px;align-items:start}
+.pfoot img{height:64px;width:auto;display:block;margin-bottom:10px}
+.pfoot b{font-family:"Schibsted Grotesk",Manrope,sans-serif;font-size:16px}
+.pfoot nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.pfoot nav a{color:#2B2B05;text-decoration:none;padding:4px 0;font-weight:600;background:none!important}
+.pfoot nav a:hover{color:var(--ol)!important;text-decoration:underline;background:none!important}
+.pfoot p{margin:6px 0 0;opacity:.85}
+@media(max-width:700px){.pfoot .in{grid-template-columns:1fr}}
+.hx{background:var(--ivory)!important}
+.hx .s::before{background:linear-gradient(100deg,#fff 0%,#FBFAF0 38%,#EEF0CE 100%)!important}
+.hx .pic{box-shadow:0 24px 60px rgba(77,77,6,.16)!important}
