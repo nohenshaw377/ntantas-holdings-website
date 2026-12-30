@@ -68,7 +68,7 @@ const build={
   person(g,1.2,-.35,C.mid,.4,{hat:C.white});person(g,.85,1.45,C.light,-.5,{hat:C.white,bag:C.black});put(g,car(C.deep),.1,0,1.55,.15,1.3);
   tree(g,-2.4,-.4,1.1);tree(g,.8,-.7);tree(g,2.3,1.4,.9);tree(g,-.2,-.8,.8);
   return t=>jib.rotation.y=Math.sin(t*.35)*.5},
- tls(g){const water=add(g,new T.CircleGeometry(2.93,64,Math.PI,Math.PI),C.glass,0,.012,0);water.rotation.x=-Math.PI/2;water.castShadow=false;
+ tls(g){const water=add(g,new T.CircleGeometry(2.93,64,Math.PI,Math.PI),0x4DB3DA,0,.012,0);water.rotation.x=-Math.PI/2;water.castShadow=false;
   const s=put(g,ship(),-.35,0,1.6,0,1.25);box(g,4.6,.1,.16,C.grey,0,0,.08);
   /* quay crane */[[1.35,.25],[1.85,.25]].forEach(([x,z])=>box(g,.07,1.35,.07,C.deep,x,0,z));box(g,.6,.1,.1,C.deep,1.6,1.35,.25);box(g,.1,.1,1.7,C.deep,1.6,1.4,.85);const hook=new T.Group();box(hook,.01,.5,.01,C.black,0,0,0);box(hook,.36,.16,.22,C.light,0,-.16,0);hook.position.set(1.6,.9,1.25);g.add(hook);
   [[2.2,.55,C.mid],[2.2,.55,C.pale,.16],[2.3,.85,C.deep]].forEach(([x,z,c,y=0])=>box(g,.36,.16,.2,c,x,y,z-.2));
@@ -82,13 +82,13 @@ const build={
   const air=new T.Group();put(air,plane(),0,0,0,0,.7);const fly=new T.Group();fly.add(air);g.add(fly);air.position.set(0,1.75,2.2);
   return t=>{s.position.y=Math.sin(t*1.3)*.02;hook.position.y=.9+Math.sin(t*.7)*.25;fly.rotation.y=t*.3;
    rail.position.x=((t*.3+1.2)%5)-2.4;v.forEach((m,i)=>{const q=((t*(i<2?.45:.55)+i*1.7)%4.2)-2.1;m.position.x=i<2?q:-q})}},
- hotel(g){const water=add(g,new T.CircleGeometry(2.93,64,Math.PI,Math.PI),C.glass,0,.012,0);water.rotation.x=-Math.PI/2;water.castShadow=false;
+ hotel(g){const water=add(g,new T.CircleGeometry(2.93,64,Math.PI,Math.PI),0x4DB3DA,0,.012,0);water.rotation.x=-Math.PI/2;water.castShadow=false;
   box(g,5.6,.05,.55,C.grey,0,0,-.1);
   /* podium and lobby */box(g,2.9,.5,1.05,C.pale,.1,0,-.85);box(g,2.5,.3,.04,C.glass,.1,.08,-.31);box(g,3.0,.06,1.15,C.deep,.1,.5,-.85);
   /* guest tower */box(g,1.15,2.05,.72,C.white,-.55,.56,-1.15);windows(g,1.15,1.95,.72,-.55,.56,-1.15);box(g,1.22,.07,.8,C.deep,-.55,2.61,-1.15);
   box(g,.4,.22,.3,C.mid,-.75,2.68,-1.1);cyl(g,.03,.3,C.black,-.3,2.68,-1.1,8);
   /* garden wing */box(g,1.1,1.25,.55,C.white,1.4,.56,-1.0);windows(g,1.1,1.15,.55,1.4,.56,-1.0);
-  /* rooftop pool on podium */box(g,.95,.03,.42,C.glass,.75,.56,-.55);[.35,.6,.85,1.1].forEach(x=>box(g,.12,.03,.05,C.white,x+.0,.56,-.2));
+  /* rooftop pool on podium */box(g,.95,.03,.42,0x6FD0EE,.75,.56,-.55);[.35,.6,.85,1.1].forEach(x=>box(g,.12,.03,.05,C.white,x+.0,.56,-.2));
   /* promenade, pier and boats */box(g,.34,.05,1.7,C.black,-1.5,.0,1.15);box(g,.9,.04,.3,C.black,-1.5,.0,2.05);
   const boats=[[.4,1.5,C.deep],[1.3,2.0,C.mid],[-.2,2.2,C.light]].map(([x,z,c])=>{const b=new T.Group();box(b,.34,.07,.12,C.white,0,0,0);box(b,.12,.08,.1,c,.05,.07,0);cyl(b,.012,.22,C.black,-.06,.07,0,6);box(b,.12,.14,.01,c,-.06,.13,.0);b.position.set(x,.03,z);g.add(b);return b});
   [[-1.9,.0,C.mid],[-.9,.2,C.black],[.6,.15,C.deep],[1.8,.18,C.light],[.2,-.32,C.mid],[1.0,.1,C.black]].forEach(([x,z,c],i)=>person(g,x,z,c,i*1.7,{bag:i%3==1?C.pale:0}));

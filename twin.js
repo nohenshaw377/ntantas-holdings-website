@@ -61,7 +61,7 @@ function init(root){
   const first=hsEls[0];if(first){first.click()}
   feed.innerHTML='';push();push();
   if(calm){o.root.rotation.y=layer().turn;o.draw()}else{o.target=layer().turn;o.spin=0}}
- function push(){const l=layer(),m=l.feed[Math.floor(Math.random()*l.feed.length)],li=document.createElement('li');li.innerHTML='<time>'+clock()+'</time> '+m;feed.prepend(li);while(feed.children.length>4)feed.lastChild.remove()}
+ function push(){const l=layer();let m,tries=0;do{m=l.feed[Math.floor(Math.random()*l.feed.length)]}while(feed.firstChild&&feed.firstChild.textContent.endsWith(m)&&++tries<8);const li=document.createElement('li');li.innerHTML='<time>'+clock()+'</time> '+m;feed.prepend(li);while(feed.children.length>4)feed.lastChild.remove()}
  function kpis(){const vs=kp.querySelectorAll('[data-v]');layer().kpi.forEach((k,i)=>{const val=k[1]+k[2]*(Math.sin(tt*.7+i*1.7)*.6+Math.sin(tt*1.9+i*2.9)*.4);if(vs[i])vs[i].textContent=fmt(val,k[4])+k[3]})}
  lb.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.l)));
  const base=o.tick;o.tick=(t,dt)=>{f&&f(t);tt=t;if(!calm){o.root.rotation.y+=0}};
